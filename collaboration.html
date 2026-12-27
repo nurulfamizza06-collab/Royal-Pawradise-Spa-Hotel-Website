@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Meet the veterinary partner supporting Royal Pawradise Spa & Hotel."/>
+<title>Collaboration | Royal Pawradise Spa & Hotel</title>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+    --gold:#bd9650;
+    --gold-light:#e2c27f;
+    --gold-dark:#8e6a31;
+    --cream:#fffaf2;
+    --beige:#f1e7d7;
+    --black:#25221e;
+    --grey:#746d62;
+    --border:rgba(142,106,49,.22);
+    --card:#fff;
+    --header:rgba(255,250,242,.96);
+    --footer:#211e19;
+}
+body.dark-mode {
+    --gold:#d5ae70;
+    --gold-light:#e5c68c;
+    --gold-dark:#e5c68c;
+    --cream:#332a22;
+    --beige:#44372b;
+    --black:#f6ecdc;
+    --grey:#d0c0aa;
+    --border:rgba(218,184,126,.25);
+    --card:#493a2d;
+    --header:rgba(51,42,34,.97);
+    --footer:#211b16;
+}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
+body {
+    background:var(--cream);
+    color:var(--black);
+    font-family:"DM Sans",sans-serif;
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
+}
+a {
+    color:inherit;
+    text-decoration:none;
+}
+button {
+    font-family:inherit;
+}
+header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--header);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+.nav-container {
+    max-width:1440px;
+    margin:auto;
+    padding:14px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.logo-image {
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+.logo-text {
+    color:var(--gold-dark);
+    font:800 20px "Playfair Display",serif;
+}
+.logo-text small {
+    display:block;
+    margin-top:3px;
+    color:var(--gold);
+    font:800 9px "DM Sans",sans-serif;
+    letter-spacing:3px;
+}
+nav {
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+nav a {
+    color:var(--grey);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+nav a:hover,nav a.active {
+    color:var(--gold-dark);
+}
+.nav-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.theme-toggle {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    background:var(--beige);
+    border:1.5px solid var(--gold);
+    border-radius:50px;
+    color:var(--gold-dark);
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+}
+.theme-toggle:hover {
+    transform:translateY(-2px);
+    background:var(--gold-light);
+}
+.menu-toggle {
+    display:none;
+    width:42px;
+    height:42px;
+    background:transparent;
+    border:1px solid var(--border);
+    border-radius:50%;
+    color:var(--gold-dark);
+    font-size:21px;
+    cursor:pointer;
+}
+
+/* FALLING PAWS */
+.treat-rain {
+    position:fixed;
+    inset:0;
+    z-index:900;
+    overflow:hidden;
+    pointer-events:none;
+}
+.treat {
+    position:absolute;
+    top:-60px;
+    left:var(--left);
+    font-size:var(--size);
+    opacity:0;
+    animation:treatFall var(--duration) linear var(--delay) infinite;
+}
+@keyframes treatFall {
+    0% {
+        transform:translateY(-60px) rotate(0);
+        opacity:0;
+    }
+    10%,85% {opacity:.55;}
+    100% {
+        transform:translate(var(--drift),110vh) rotate(450deg);
+        opacity:0;
+    }
+}
+.paw-pop {
+    position:fixed;
+    z-index:99999;
+    pointer-events:none;
+    font-size:20px;
+    animation:pawPop .8s ease-out forwards;
+}
+@keyframes pawPop {
+    0% {
+        opacity:1;
+        transform:translate(-50%,-50%) scale(.4) rotate(0);
+    }
+    100% {
+        opacity:0;
+        transform:translate(calc(-50% + var(--x)),calc(-50% - 65px)) scale(1.3) rotate(35deg);
+    }
+}
+
+/* HERO */
+.hero {
+    padding:85px 25px 65px;
+    text-align:center;
+    background:linear-gradient(120deg,#f2e7d5,#fffaf2 55%,#e8d8bd);
+    transition:.4s;
+}
+body.dark-mode .hero {
+    background:linear-gradient(120deg,#44372b,#332a22 55%,#51412f);
+}
+.eyebrow {
+    color:var(--gold-dark);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+.hero h1 {
+    margin:18px 0;
+    color:var(--gold-dark);
+    font:800 clamp(40px,6vw,68px)/1.1 "Playfair Display",serif;
+}
+.hero p {
+    max-width:700px;
+    margin:auto;
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.9;
+}
+
+/* PARTNER SECTION */
+.partner-section {
+    padding:78px 30px 95px;
+}
+.container {
+    max-width:1200px;
+    margin:auto;
+}
+.partner-layout {
+    display:grid;
+    grid-template-columns:1fr 1.05fr;
+    align-items:center;
+    gap:55px;
+}
+.partner-copy h2 {
+    margin:14px 0 20px;
+    color:var(--gold-dark);
+    font:700 clamp(30px,4vw,44px)/1.15 "Playfair Display",serif;
+}
+.partner-copy p {
+    margin:0 0 16px;
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.95;
+}
+
+/* CLINIC INFORMATION POINTS */
+.clinic-list {
+    margin:15px 0 20px;
+    padding-left:22px;
+    color:var(--grey);
+    font-size:13px;
+    line-height:1.9;
+}
+.clinic-list li {
+    padding-left:5px;
+    margin-bottom:9px;
+}
+.clinic-list li::marker {
+    color:var(--gold);
+}
+.clinic-list strong {
+    color:var(--gold-dark);
+}
+.clinic-list a {
+    color:var(--gold-dark);
+    font-weight:700;
+}
+.clinic-list a:hover {
+    text-decoration:underline;
+}
+.clinic-list ul {
+    margin:5px 0 0;
+    padding-left:20px;
+}
+.partner-note {
+    margin-top:25px;
+    padding:18px 20px;
+    background:var(--beige);
+    border-left:3px solid var(--gold);
+    border-radius:0 14px 14px 0;
+    color:var(--black);
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* LANDSCAPE IMAGES - TOP AND BOTTOM */
+.partner-images {
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    width:100%;
+}
+.partner-image-item {
+    width:100%;
+}
+.partner-photo {
+    position:relative;
+    display:block;
+    width:100%;
+    height:260px;
+    padding:0;
+    overflow:hidden;
+    background:var(--beige);
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 15px 35px #402e1418;
+    cursor:pointer;
+}
+.partner-photo img {
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    transition:transform .6s;
+}
+.partner-photo:hover img {
+    transform:scale(1.06);
+}
+.partner-photo::after {
+    content:"Click to enlarge ↗";
+    position:absolute;
+    right:15px;
+    bottom:15px;
+    padding:9px 14px;
+    background:rgba(33,30,25,.75);
+    border-radius:30px;
+    color:white;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.5px;
+    opacity:0;
+    transform:translateY(8px);
+    transition:.3s;
+}
+.partner-photo:hover::after {
+    opacity:1;
+    transform:translateY(0);
+}
+.photo-caption {
+    margin-top:11px;
+    color:var(--grey);
+    font-size:11px;
+    text-align:center;
+    letter-spacing:.5px;
+}
+
+/* IMAGE LIGHTBOX / POP-OUT */
+.lightbox {
+    position:fixed;
+    inset:0;
+    z-index:100000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:35px;
+    background:rgba(0,0,0,.88);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .3s,visibility .3s;
+}
+.lightbox.active {
+    opacity:1;
+    visibility:visible;
+}
+.lightbox-content {
+    position:relative;
+    max-width:1000px;
+    width:100%;
+    max-height:85vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:scale(.88);
+    transition:transform .3s;
+}
+.lightbox.active .lightbox-content {
+    transform:scale(1);
+}
+.lightbox-content img {
+    display:block;
+    max-width:100%;
+    max-height:85vh;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    border-radius:12px;
+    box-shadow:0 15px 50px rgba(0,0,0,.4);
+}
+.lightbox-close {
+    position:absolute;
+    top:-45px;
+    right:0;
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:50%;
+    background:var(--gold);
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    transition:.3s;
+}
+.lightbox-close:hover {
+    background:var(--gold-dark);
+    transform:rotate(90deg);
+}
+
+/* VALUES */
+.values {
+    padding:65px 25px;
+    background:var(--beige);
+    text-align:center;
+}
+.values h2 {
+    margin:12px 0;
+    color:var(--gold-dark);
+    font:700 clamp(28px,4vw,40px) "Playfair Display",serif;
+}
+.values p {
+    max-width:720px;
+    margin:auto;
+    color:var(--grey);
+    font-size:13px;
+    line-height:1.9;
+}
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:25px;
+    padding:15px 28px;
+    background:var(--gold);
+    border:1px solid var(--gold);
+    border-radius:50px;
+    color:white;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+.btn:hover {
+    background:var(--gold-dark);
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px #8e6a3133;
+}
+
+/* FOOTER */
+footer {
+    padding:35px 25px;
+    background:var(--footer);
+    border-top:3px solid var(--gold);
+    color:#e9dfd0;
+    text-align:center;
+}
+.footer-logo {
+    color:#e2c27f;
+    font:800 25px "Playfair Display",serif;
+}
+footer p {
+    margin-top:12px;
+    color:#c3b8a7;
+    font-size:11px;
+    line-height:1.8;
+}
+footer a {color:#e2c27f;}
+
+/* RESPONSIVE */
+@media (max-width:1000px) {
+    .nav-container {padding:12px 20px;}
+    nav {
+        position:absolute;
+        top:82px;
+        right:0;
+        left:0;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        padding:15px 25px 25px;
+        background:var(--header);
+        border-bottom:1px solid var(--border);
+    }
+    nav.open {display:flex;}
+    nav a {padding:14px 0;}
+    .menu-toggle {display:block;}
+    .partner-layout {gap:30px;}
+}
+@media (max-width:700px) {
+    .logo-image {width:43px;height:43px;}
+    .logo-text {font-size:16px;}
+    .theme-label {display:none;}
+    .theme-toggle {padding:10px;}
+    .hero {padding:65px 20px 50px;}
+    .partner-section {padding:55px 18px 70px;}
+    .partner-layout {
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+    .partner-images {gap:20px;}
+    .partner-photo {height:220px;}
+    .values {padding:55px 20px;}
+    .lightbox {padding:18px;}
+    .lightbox-content img {max-height:75vh;}
+}
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div aria-hidden="true" class="treat-rain" id="treatRain"></div>
+
+<header>
+<div class="nav-container">
+
+<a class="logo" href="index.html">
+<img alt="Royal Pawradise Logo" class="logo-image" src="Logo (2).png"/>
+<span class="logo-text">
+ROYAL PAWRADISE
+<small>SPA & HOTEL</small>
+</span>
+</a>
+
+<nav id="mainNav">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Our Services</a>
+<a href="gallery.html">Gallery</a>
+<a class="active" href="collaboration.html">Collaboration</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="nav-actions">
+<button class="theme-toggle" id="themeToggle" type="button">
+<span id="themeIcon">🌙</span>
+<span class="theme-label" id="themeLabel">Dark Mode</span>
+</button>
+<button aria-label="Toggle navigation" aria-expanded="false" class="menu-toggle" id="menuToggle" type="button">☰</button>
+</div>
+
+</div>
+</header>
+
+<section class="hero">
+<span class="eyebrow">Together for Happier, Healthier Paws</span>
+<h1>Our Collaboration.</h1>
+<p>
+At Royal Pawradise Spa & Hotel, we believe that every pet deserves attentive care. Our collaboration with a veterinary clinic helps us support the health, comfort and well-being of our furry guests.
+</p>
+</section>
+
+<main class="partner-section">
+<div class="container partner-layout">
+
+<!-- LEFT SIDE: CLINIC INFORMATION -->
+<div class="partner-copy">
+
+<span class="eyebrow">Our Trusted Veterinary Partner</span>
+
+<h2>Better Pet Care, Together.</h2>
+
+<p>
+We are pleased to introduce PawHaven Veterinary Clinic as our veterinary collaboration partner. This collaboration supports our commitment to providing better care and promoting the health and well-being of our furry guests.
+</p>
+
+<p><strong>PetLife Veterinary Clinic Information:</strong></p>
+
+<ul class="clinic-list">
+    <li>
+        <strong>Clinic Name:</strong>
+        PawHaven Veterinary Clinic
+    </li>
+    <li>
+        <strong>Location:</strong>
+        Northbank, Kuching, Sarawak
+    </li>
+    <li>
+        <strong>Rating:</strong>
+        4.4 / 5 (85 reviews)
+    </li>
+    <li>
+        <strong>Address:</strong>
+        Samarahan Expressway, Northbank, 93350, Kuching Sarawak.
+    </li>
+    <li>
+        <strong>Contact Number:</strong>
+        <a href="tel:0199333333">019-992 4445</a>
+    </li>
+    <li>
+        <strong>Operating Hours:</strong>
+        <ul>
+            <li>Tuesday – Saturday: 9:30 AM – 12:00 PM</li>
+            <li>Tuesday – Saturday: 1:30 PM – 5:00 PM</li>
+            <li>Monday & Sunday: Closed</li>
+        </ul>
+    </li>
+</ul>
+
+<p>
+Through this collaboration, we aim to encourage responsible pet ownership and ensure that pets receive appropriate attention and professional veterinary care when needed.
+</p>
+
+</div>
+
+<!-- RIGHT SIDE: LANDSCAPE PHOTOS -->
+<div class="partner-images">
+
+<div class="partner-image-item">
+<button class="partner-photo" type="button" data-lightbox="clinic1.JPEG" aria-label="Enlarge first clinic photo">
+<img alt="Veterinary clinic exterior or reception" src="clinic1.JPEG"/>
+</button>
+<div class="photo-caption">A welcoming veterinary environment</div>
+</div>
+
+<div class="partner-image-item">
+<button class="partner-photo" type="button" data-lightbox="clinic2.JPEG"" aria-label="Enlarge second clinic photo">
+<img alt="Veterinary team providing pet care" src="clinic2.JPEG"/>
+</button>
+<div class="photo-caption">Photos from Pinterest : Michael Lombardo</div>
+</div>
+
+</div>
+
+</div>
+</main>
+
+<!-- IMAGE POP-OUT -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+<div class="lightbox-content">
+<button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">×</button>
+<img id="lightboxImage" src="" alt="Enlarged clinic photograph"/>
+</div>
+</div>
+
+<section class="values">
+<span class="eyebrow">Care Is Better Together</span>
+<h2>Every Paw Matters.</h2>
+<p>
+We are proud to support responsible pet ownership by encouraging owners to seek professional veterinary care whenever necessary.
+</p>
+<a class="btn" href="contact.html">Contact Royal Pawradise ↗</a>
+</section>
+
+<script>
+// DARK MODE
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+
+if (localStorage.getItem('pawradiseTheme') === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+
+function updateThemeButton() {
+    const dark = document.body.classList.contains('dark-mode');
+    themeIcon.textContent = dark ? '☀️' : '🌙';
+    themeLabel.textContent = dark ? 'Light Mode' : 'Dark Mode';
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    localStorage.setItem(
+        'pawradiseTheme',
+        document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+    );
+
+    updateThemeButton();
+});
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+    const opened = mainNav.classList.toggle('open');
+    menuToggle.textContent = opened ? '×' : '☰';
+    menuToggle.setAttribute('aria-expanded', String(opened));
+});
+
+mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+
+// FALLING PAWS AND TREATS
+const treatRain = document.getElementById('treatRain');
+const treatItems = ['🦴', '🍪', '🐾', '🦴', '🍩'];
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 18; i++) {
+        const treat = document.createElement('span');
+        treat.className = 'treat';
+        treat.textContent = treatItems[Math.floor(Math.random() * treatItems.length)];
+        treat.style.setProperty('--left', Math.random() * 98 + '%');
+        treat.style.setProperty('--size', (13 + Math.random() * 13) + 'px');
+        treat.style.setProperty('--duration', (6 + Math.random() * 7) + 's');
+        treat.style.setProperty('--delay', (-Math.random() * 13) + 's');
+        treat.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        treatRain.appendChild(treat);
+    }
+}
+
+// IMAGE LIGHTBOX
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxClose = document.getElementById('lightboxClose');
+const photoButtons = document.querySelectorAll('[data-lightbox]');
+
+function openLightbox(imageSource, imageAlt) {
+    lightboxImage.src = imageSource;
+    lightboxImage.alt = imageAlt;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+photoButtons.forEach((photo) => {
+    photo.addEventListener('click', () => {
+        const image = photo.querySelector('img');
+        openLightbox(photo.dataset.lightbox, image.alt);
+    });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+    }
+});
+
+// PAW EFFECT WHEN CLICKING LINKS OR BUTTONS
+document.addEventListener('click', (event) => {
+    const target = event.target.closest('a, button');
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+
+    for (let i = 0; i < 4; i++) {
+        const paw = document.createElement('span');
+        paw.className = 'paw-pop';
+        paw.textContent = '🐾';
+        paw.style.left = x + 'px';
+        paw.style.top = y + 'px';
+        paw.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
+        paw.style.animationDelay = (i * 55) + 'ms';
+        document.body.appendChild(paw);
+
+        paw.addEventListener('animationend', () => paw.remove(), { once: true });
+    }
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

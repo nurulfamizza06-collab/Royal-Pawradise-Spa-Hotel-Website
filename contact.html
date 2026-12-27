@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact Royal Pawradise Spa & Hotel to book grooming, spa treatments, daycare or cage-free pet hotel stays in Kuching, Sarawak.">
+<title>Contact Us | Royal Pawradise Spa &amp; Hotel</title>
+
+<!-- Google Fonts: DM Sans & Playfair Display -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================
+   THEME & DESIGN TOKENS
+   ========================================= */
+:root {
+    --gold:#bd9650;
+    --gold-light:#e2c27f;
+    --gold-dark:#8e6a31;
+    --cream:#fffaf2;
+    --beige:#f1e7d7;
+    --black:#25221e;
+    --grey:#746d62;
+    --border:rgba(142,106,49,.22);
+    --card:#fff;
+    --header:rgba(255,250,242,.96);
+    --footer:#211e19;
+}
+
+body.dark-mode {
+    --gold:#d5ae70;
+    --gold-light:#e5c68c;
+    --gold-dark:#e5c68c;
+    --cream:#332a22;
+    --beige:#44372b;
+    --black:#f6ecdc;
+    --grey:#d0c0aa;
+    --border:rgba(218,184,126,.25);
+    --card:#493a2d;
+    --header:rgba(51,42,34,.97);
+    --footer:#211b16;
+}
+
+/* =========================================
+   RESET & BASE STYLES
+   ========================================= */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
+
+body {
+    background:var(--cream);
+    color:var(--black);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+button, input, select, textarea {
+    font-family:inherit;
+}
+
+/* =========================================
+   STICKY HEADER & NAVIGATION
+   ========================================= */
+header {
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--header);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+.nav-container {
+    max-width:1440px;
+    margin:auto;
+    padding:14px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
+}
+
+.logo-image {
+    width:55px;
+    height:55px;
+    object-fit:contain;
+    display:block;
+}
+
+/* Inline SVG Paw Crown Fallback Logo */
+.logo-fallback {
+    display:none;
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:linear-gradient(145deg, var(--beige), #fff8eb);
+    border:1.5px solid var(--gold);
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+body.dark-mode .logo-fallback {
+    background:linear-gradient(145deg, #493a2d, #332a22);
+}
+
+.logo-fallback svg {
+    width:34px;
+    height:34px;
+}
+
+.logo-text {
+    color:var(--gold-dark);
+    font:800 20px 'Playfair Display',serif;
+    line-height:1.1;
+}
+
+.logo-text small {
+    display:block;
+    margin-top:3px;
+    color:var(--gold);
+    font:800 9px 'DM Sans',sans-serif;
+    letter-spacing:3px;
+}
+
+nav {
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+nav a {
+    color:var(--grey);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color:var(--gold-dark);
+}
+
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.theme-toggle {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    background:var(--beige);
+    border:1.5px solid var(--gold);
+    border-radius:50px;
+    color:var(--gold-dark);
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.theme-toggle:hover {
+    transform:translateY(-2px);
+    background:var(--gold-light);
+    color:#25221e;
+}
+
+.menu-toggle {
+    display:none;
+    width:42px;
+    height:42px;
+    background:transparent;
+    border:1px solid var(--border);
+    border-radius:50%;
+    color:var(--gold-dark);
+    font-size:21px;
+    cursor:pointer;
+}
+
+/* =========================================
+   FALLING PAWS & TREATS ANIMATION
+   ========================================= */
+.treat-rain {
+    position:fixed;
+    inset:0;
+    z-index:900;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.treat {
+    position:absolute;
+    top:-60px;
+    left:var(--left);
+    font-size:var(--size);
+    opacity:0;
+    animation:treatFall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes treatFall {
+    0% {
+        transform:translateY(-60px) rotate(0);
+        opacity:0;
+    }
+    10%,85% {
+        opacity:.55;
+    }
+    100% {
+        transform:translate(var(--drift),110vh) rotate(450deg);
+        opacity:0;
+    }
+}
+
+/* =========================================
+   PAW CLICK ANIMATION
+   ========================================= */
+.paw-pop {
+    position:fixed;
+    z-index:99999;
+    pointer-events:none;
+    font-size:20px;
+    animation:pawPop .8s ease-out forwards;
+}
+
+@keyframes pawPop {
+    0% {
+        opacity:1;
+        transform:translate(-50%,-50%) scale(.4) rotate(0);
+    }
+    100% {
+        opacity:0;
+        transform:translate(calc(-50% + var(--x)),calc(-50% - 65px)) scale(1.3) rotate(35deg);
+    }
+}
+
+/* =========================================
+   CONTACT HERO SECTION
+   ========================================= */
+.contact-hero {
+    padding:85px 25px 65px;
+    text-align:center;
+    background:linear-gradient(120deg,#f2e7d5,#fffaf2 55%,#e8d8bd);
+    border-bottom:1px solid var(--border);
+    transition:.4s;
+}
+
+body.dark-mode .contact-hero {
+    background:linear-gradient(120deg,#44372b,#332a22 55%,#51412f);
+}
+
+.eyebrow {
+    color:var(--gold-dark);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.contact-hero h1 {
+    margin:18px 0;
+    color:var(--gold-dark);
+    font:800 clamp(40px,6vw,68px)/1.1 'Playfair Display',serif;
+}
+
+.contact-hero p {
+    max-width:650px;
+    margin:auto;
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.9;
+}
+
+/* =========================================
+   TWO-COLUMN CONTACT SECTION
+   ========================================= */
+.contact-section {
+    padding:75px 30px 90px;
+}
+
+.container {
+    max-width:1200px;
+    margin:auto;
+}
+
+.contact-grid {
+    display:grid;
+    grid-template-columns:1fr 1.15fr;
+    gap:40px;
+    align-items:start;
+}
+
+/* Left Column: Info Cards */
+.info-panel {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.info-intro h2 {
+    margin:10px 0 12px;
+    color:var(--gold-dark);
+    font:700 clamp(28px,3.5vw,40px)/1.2 'Playfair Display',serif;
+}
+
+.info-intro p {
+    color:var(--grey);
+    font-size:13.5px;
+    line-height:1.85;
+}
+
+.info-card {
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    padding:22px 24px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    transition:.3s;
+}
+
+.info-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 14px 30px rgba(64,46,20,.09);
+    border-color:var(--gold);
+}
+
+.info-icon {
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    width:48px;
+    height:48px;
+    background:var(--beige);
+    border-radius:14px;
+    font-size:22px;
+}
+
+.info-card h3 {
+    margin-bottom:6px;
+    color:var(--gold-dark);
+    font:700 18px 'Playfair Display',serif;
+}
+
+.info-card p,
+.info-card a {
+    color:var(--grey);
+    font-size:13px;
+    line-height:1.75;
+}
+
+.info-card a:hover {
+    color:var(--gold-dark);
+    text-decoration:underline;
+}
+
+.social-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:8px;
+}
+
+.social-pill {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 14px;
+    background:var(--beige);
+    border:1px solid var(--border);
+    border-radius:50px;
+    color:var(--gold-dark);
+    font-size:11px;
+    font-weight:800;
+    transition:.25s;
+}
+
+.social-pill:hover {
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#fff;
+    transform:translateY(-2px);
+    text-decoration:none !important;
+}
+
+/* Right Column: Booking & Enquiry Form */
+.form-card {
+    padding:38px 36px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    box-shadow:0 16px 40px rgba(64,46,20,.06);
+}
+
+.form-card h2 {
+    margin:10px 0 8px;
+    color:var(--gold-dark);
+    font:700 30px 'Playfair Display',serif;
+}
+
+.form-card > p {
+    margin-bottom:26px;
+    color:var(--grey);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.form-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.form-group {
+    margin-bottom:18px;
+}
+
+.form-group label {
+    display:block;
+    margin:0 0 7px 3px;
+    color:var(--gold-dark);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width:100%;
+    padding:14px 16px;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:14px;
+    color:var(--black);
+    font-size:13.5px;
+    outline:none;
+    transition:border-color .25s, box-shadow .25s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(189,150,80,.14);
+}
+
+.form-group textarea {
+    resize:vertical;
+    min-height:120px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 28px;
+    background:var(--gold);
+    border:1px solid var(--gold);
+    border-radius:50px;
+    color:white;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover {
+    background:var(--gold-dark);
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(142,106,49,.2);
+}
+
+.btn-full {
+    width:100%;
+    padding:16px;
+}
+
+.form-status {
+    display:none;
+    margin-top:18px;
+    padding:16px 18px;
+    background:var(--beige);
+    border-left:4px solid var(--gold);
+    border-radius:0 12px 12px 0;
+    color:var(--black);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.form-status.show {
+    display:block;
+}
+
+/* =========================================
+   EMBEDDED MAP SECTION
+   ========================================= */
+.map-section {
+    margin-top:55px;
+    padding:34px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+}
+
+.map-heading {
+    text-align:center;
+    margin-bottom:24px;
+}
+
+.map-heading h3 {
+    margin:10px 0 6px;
+    color:var(--gold-dark);
+    font:700 28px 'Playfair Display',serif;
+}
+
+.map-heading p {
+    color:var(--grey);
+    font-size:13px;
+}
+
+.map-frame {
+    width:100%;
+    height:340px;
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    background:var(--beige);
+}
+
+.map-frame iframe {
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+.home-button {
+    display:flex;
+    justify-content:center;
+    margin-top:45px;
+}
+
+/* =========================================
+   MULTI-COLUMN FOOTER
+   ========================================= */
+footer {
+    position:relative;
+    overflow:hidden;
+    padding:65px 30px 22px;
+    background:var(--footer);
+    border-top:3px solid var(--gold);
+    color:#e9dfd0;
+}
+
+footer::before {
+    content:"🐾";
+    position:absolute;
+    top:20px;
+    right:7%;
+    font-size:130px;
+    opacity:.035;
+    transform:rotate(-20deg);
+    pointer-events:none;
+}
+
+.footer-container {
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1.35fr 1fr 1fr 1fr;
+    gap:40px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.footer-logo {
+    margin-bottom:5px;
+    color:#e2c27f;
+    font:800 25px/1.3 'Playfair Display',serif;
+}
+
+.footer-logo span {
+    display:block;
+    margin-top:7px;
+    color:#e8d7b7;
+    font:400 9px 'DM Sans',sans-serif;
+    letter-spacing:4px;
+}
+
+.footer-tagline {
+    margin:20px 0 13px;
+    color:#bd9650;
+    font:italic 15px 'Playfair Display',serif;
+}
+
+.footer-description {
+    max-width:260px;
+    color:#c3b8a7;
+    font-size:12px;
+    line-height:1.9;
+}
+
+.footer-column h3 {
+    position:relative;
+    margin-bottom:23px;
+    color:white;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.footer-column h3::after {
+    content:"";
+    position:absolute;
+    bottom:-10px;
+    left:0;
+    width:28px;
+    height:2px;
+    background:#bd9650;
+}
+
+.footer-links {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.footer-links a {
+    width:fit-content;
+    color:#c3b8a7;
+    font-size:12px;
+    transition:.3s;
+}
+
+.footer-links a:hover {
+    color:#e2c27f;
+    transform:translateX(4px);
+}
+
+.footer-contact {
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.contact-item {
+    display:flex;
+    align-items:flex-start;
+    gap:11px;
+    color:#c3b8a7;
+    font-size:12px;
+    line-height:1.8;
+}
+
+.contact-icon {
+    min-width:19px;
+    color:#e2c27f;
+    font-size:16px;
+}
+
+.paw-promise {
+    margin-top:22px;
+    padding:13px;
+    border:1px solid #bd965044;
+    border-radius:12px;
+    color:#e2c27f;
+    font-size:11px;
+    line-height:1.7;
+}
+
+.footer-bottom {
+    position:relative;
+    z-index:1;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    max-width:1200px;
+    margin:45px auto 0;
+    padding-top:20px;
+    border-top:1px solid #ffffff20;
+}
+
+.footer-bottom p {
+    color:#a99d8c;
+    font-size:10px;
+    line-height:1.8;
+}
+
+.footer-credit {
+    color:#bd9650;
+}
+
+.footer-legal {
+    display:flex;
+    gap:20px;
+}
+
+.footer-legal a {
+    color:#c3b8a7;
+    font-size:10px;
+    transition:.3s;
+}
+
+.footer-legal a:hover {
+    color:#e2c27f;
+}
+
+/* =========================================
+   FLOATING QUICK HELP WIDGET
+   ========================================= */
+.guide-widget {
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:5000;
+    width:min(355px,calc(100vw - 32px));
+}
+
+.guide-card {
+    overflow:hidden;
+    background:var(--card);
+    border:1px solid var(--gold);
+    border-radius:20px;
+    box-shadow:0 15px 50px rgba(48,32,13,.19);
+}
+
+.guide-top {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 15px;
+    background:var(--beige);
+}
+
+.guide-mascot {
+    font-size:27px;
+}
+
+.guide-top strong {
+    display:block;
+    color:var(--gold-dark);
+    font:700 15px 'Playfair Display',serif;
+}
+
+.guide-top small {
+    display:block;
+    margin-top:2px;
+    color:var(--grey);
+    font-size:9px;
+}
+
+.guide-close {
+    margin-left:auto;
+    background:transparent;
+    border:0;
+    color:var(--grey);
+    font-size:20px;
+    cursor:pointer;
+}
+
+.guide-content {
+    padding:15px 17px;
+}
+
+.quick-help-list {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.quick-help-list details {
+    background:var(--beige);
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:hidden;
+}
+
+.quick-help-list summary {
+    position:relative;
+    list-style:none;
+    cursor:pointer;
+    padding:12px 34px 12px 13px;
+    color:var(--gold-dark);
+    font-size:11px;
+    font-weight:800;
+    line-height:1.5;
+}
+
+.quick-help-list summary::-webkit-details-marker {
+    display:none;
+}
+
+.quick-help-list summary::after {
+    content:"+";
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:17px;
+}
+
+.quick-help-list details[open] summary::after {
+    content:"−";
+}
+
+.quick-help-answer {
+    padding:0 13px 13px;
+    color:var(--grey);
+    font-size:11px;
+    line-height:1.75;
+}
+
+.guide-minimized {
+    display:none;
+    margin-left:auto;
+    padding:12px 17px;
+    background:var(--gold);
+    border:1px solid var(--gold);
+    border-radius:50px;
+    color:white;
+    font-size:11px;
+    font-weight:800;
+    box-shadow:0 10px 30px rgba(48,32,13,.19);
+    cursor:pointer;
+}
+
+.guide-widget.minimized .guide-card {
+    display:none;
+}
+
+.guide-widget.minimized .guide-minimized {
+    display:block;
+}
+
+.guide-widget.minimized {
+    width:auto;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+@media(max-width:950px) {
+    .nav-container {
+        padding:12px 20px;
+    }
+
+    nav {
+        position:absolute;
+        top:82px;
+        right:0;
+        left:0;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        padding:15px 25px 25px;
+        background:var(--header);
+        border-bottom:1px solid var(--border);
+    }
+
+    nav.open {
+        display:flex;
+    }
+
+    nav a {
+        padding:14px 0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .menu-toggle {
+        display:block;
+    }
+
+    .contact-grid {
+        grid-template-columns:1fr;
+    }
+
+    .footer-container {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .logo-image,
+    .logo-fallback {
+        width:43px;
+        height:43px;
+    }
+
+    .logo-fallback svg {
+        width:28px;
+        height:28px;
+    }
+
+    .logo-text {
+        font-size:16px;
+    }
+
+    .theme-toggle {
+        padding:10px;
+    }
+
+    .theme-label {
+        display:none;
+    }
+
+    .contact-hero {
+        padding:65px 20px 50px;
+    }
+
+    .contact-section {
+        padding:50px 18px 70px;
+    }
+
+    .form-card {
+        padding:26px 20px;
+    }
+
+    .form-row {
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .map-section {
+        padding:22px 18px;
+    }
+
+    .map-frame {
+        height:260px;
+    }
+
+    .footer-container {
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Falling paws & treats background layer -->
+<div class="treat-rain" id="treatRain" aria-hidden="true"></div>
+
+<!-- STICKY HEADER -->
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <!-- Attempts to load Logo (2).png; displays inline SVG paw crown fallback if missing -->
+            <img src="Logo (2).png" alt="Royal Pawradise Logo" class="logo-image"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+            <span class="logo-fallback" id="logoFallback" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Royal Crown -->
+                    <path d="M18 22L22 10L32 18L42 10L46 22H18Z" fill="#e2c27f" stroke="#8e6a31" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="22" cy="9" r="2.2" fill="#bd9650"/>
+                    <circle cx="32" cy="8" r="2.5" fill="#8e6a31"/>
+                    <circle cx="42" cy="9" r="2.2" fill="#bd9650"/>
+                    <!-- Paw Print -->
+                    <ellipse cx="32" cy="45" rx="11" ry="9" fill="#bd9650"/>
+                    <circle cx="19" cy="34" r="4.2" fill="#bd9650"/>
+                    <circle cx="27" cy="29" r="4.5" fill="#bd9650"/>
+                    <circle cx="37" cy="29" r="4.5" fill="#bd9650"/>
+                    <circle cx="45" cy="34" r="4.2" fill="#bd9650"/>
+                </svg>
+            </span>
+            <span class="logo-text">
+                ROYAL PAWRADISE
+                <small>SPA &amp; HOTEL</small>
+            </span>
+        </a>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Services</a>
+	    <a href="collaboration.html">Our Collaboration</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+                <span id="themeIcon">🌙</span>
+                <span class="theme-label" id="themeLabel">Dark Mode</span>
+            </button>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        </div>
+    </div>
+</header>
+
+<!-- CONTACT HERO SECTION -->
+<section class="contact-hero">
+    <span class="eyebrow">We Would Love to Hear From You</span>
+    <h1>Get in Touch.</h1>
+    <p>
+        Ready to book a royal pawcation, grooming session or daycare slot?
+        Send us a message or visit us at Northbank, Kuching — our team is happy to help!
+    </p>
+</section>
+
+<!-- TWO-COLUMN CONTACT SECTION -->
+<main class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+
+            <!-- LEFT COLUMN: CONTACT DETAIL CARDS -->
+            <div class="info-panel">
+                <div class="info-intro">
+                    <span class="eyebrow">Contact Details</span>
+                    <h2>Say Hello to Royal Pawradise.</h2>
+                    <p>Reach out to us for appointment enquiries, hotel availability, or any special care requests for your furry companion.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h3>Our Location</h3>
+                        <p>Northbank, Kuching,<br>Sarawak, Malaysia</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">☎</div>
+                    <div>
+                        <h3>Phone Number</h3>
+                        <p>
+                            <strong>Royal Pawradise HQ</strong><br>
+                            <a href="tel:08123456789" id="contactPhoneLink">08 123456789</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✉</div>
+                    <div>
+                        <h3>Email Address</h3>
+                        <p><a href="mailto:hello@royalpawradise.my">hello@royalpawradise.my</a></p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">◷</div>
+                    <div>
+                        <h3>Opening Hours</h3>
+                        <p>
+                            Monday – Friday: 8:00 AM – 5:00 PM<br>
+                            Saturday: 8:30 AM – 12:00 PM<br>
+                            Sunday &amp; Public Holidays: Closed
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📱</div>
+                    <div>
+                        <h3>Follow Our Paws</h3>
+                        <p>Stay updated with our latest promotions and adorable guests.</p>
+                        <div class="social-row">
+                            <a href="#" class="social-pill">📸 Instagram</a>
+                            <a href="#" class="social-pill">🎵 TikTok</a>
+                            <a href="#" class="social-pill">💬 WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: INTERACTIVE BOOKING & ENQUIRY FORM -->
+            <div class="form-card">
+                <span class="eyebrow">Booking &amp; Enquiry</span>
+                <h2>Send Us a Message.</h2>
+                <p>Fill in the form below and we will get back to you as soon as possible.</p>
+
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ownerName">Your Name *</label>
+                            <input type="text" id="ownerName" name="ownerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ownerPhone">Phone Number *</label>
+                            <input type="tel" id="ownerPhone" name="ownerPhone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ownerEmail">Email Address *</label>
+                            <input type="email" id="ownerEmail" name="ownerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="petType">Pet Type *</label>
+                            <select id="petType" name="petType" required>
+                                <option value="">Select pet type...</option>
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                                <option value="Both">Both Dog &amp; Cat</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service">Preferred Service *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Choose a service...</option>
+                                <option value="Basic Grooming">Basic Grooming</option>
+                                <option value="Flea & Tick Treatment">Flea &amp; Tick Treatment</option>
+                                <option value="Hygiene & Wellness">Hygiene &amp; Wellness</option>
+                                <option value="Premium Spa Services">Premium Spa Services</option>
+                                <option value="Pet Hotel">Pet Hotel (Overnight)</option>
+                                <option value="Pet Daycare">Pet Daycare</option>
+                                <option value="General Enquiry">General Enquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredDate">Preferred Date</label>
+                            <input type="date" id="preferredDate" name="preferredDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message / Special Notes *</label>
+                        <textarea id="message" name="message" placeholder="Tell us your pet's name, breed, age, or any special requests..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-full">Send Message &amp; Request Booking ↗</button>
+
+                    <!-- Confirmation banner (shown without reloading) -->
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- EMBEDDED GOOGLE MAPS SECTION -->
+        <section class="map-section">
+            <div class="map-heading">
+                <span class="eyebrow">Find Us</span>
+                <h3>Visit Us at Northbank, Kuching</h3>
+                <p>Located conveniently along the Kuching–Samarahan corridor.</p>
+            </div>
+            <div class="map-frame">
+                <iframe
+                    title="Northbank Kuching Sarawak Map"
+                    src="https://www.google.com/maps?q=Northbank,+Kuching,+Sarawak,+Malaysia&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- BACK TO HOMEPAGE BUTTON -->
+        <div class="home-button">
+            <a href="index.html" class="btn">← Back to Homepage</a>
+        </div>
+    </div>
+</main>
+
+<!-- MULTI-COLUMN FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo">ROYAL<br>PAWRADISE<span>SPA &amp; HOTEL</span></div>
+            <p class="footer-tagline">A Little Luxury, A Lot of Love.</p>
+            <p class="footer-description">A special retreat where every furry companion receives comfort, care and a royal experience. Because every pet deserves to feel special.</p>
+            <div class="paw-promise">♡ Every paw deserves love, comfort and a little touch of luxury.</div>
+        </div>
+
+        <div class="footer-column">
+            <h3>About Pawradise</h3>
+            <div class="footer-links">
+                <a href="about.html">Our Story</a>
+                <a href="about.html">Our Philosophy</a>
+                <a href="services.html">Our Services</a>
+                <a href="gallery.html">Happy Moments</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="collaboration.html">Collaboration</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Get in Touch</h3>
+            <div class="footer-contact">
+                <div class="contact-item"><span class="contact-icon">📍</span><span>Northbank,<br>Kuching, Sarawak, Malaysia</span></div>
+                <div class="contact-item"><span class="contact-icon">☎</span><span><strong>Royal Pawradise HQ</strong><br><a href="tel:08123456789">08 123456789</a></span></div>
+                <div class="contact-item"><span class="contact-icon">✉</span><span>hello@royalpawradise.my</span></div>
+                <div class="contact-item">
+                    <span class="contact-icon">◷</span>
+                    <span>
+                        <strong>Opening Hours</strong><br>
+                        Mon–Fri: 8:00 AM – 5:00 PM<br>
+                        Sat: 8:30 AM – 12:00 PM
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© <span id="year"></span> Royal Pawradise Spa &amp; Hotel. All Rights Reserved.<br><span class="footer-credit">Made with ♡ and lots of paw prints.</span></p>
+        <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Use</a>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING MINIMIZED QUICK HELP WIDGET -->
+<div class="guide-widget minimized" id="guideWidget">
+    <div class="guide-card">
+        <div class="guide-top">
+            <span class="guide-mascot">🐶</span>
+            <span>
+                <strong>Pawradise Quick Help</strong>
+                <small>Frequently asked questions</small>
+            </span>
+            <button class="guide-close" id="guideClose" type="button" aria-label="Minimise quick help">−</button>
+        </div>
+        <div class="guide-content">
+            <div class="quick-help-list">
+                <details>
+                    <summary>📅 Do I need an appointment?</summary>
+                    <div class="quick-help-answer">Yes, we recommend booking in advance so we can prepare the best slot for your pet.</div>
+                </details>
+                <details>
+                    <summary>⏰ What are your phone enquiry hours?</summary>
+                    <div class="quick-help-answer">Monday – Friday: 8:00 AM – 4:45 PM. You can also submit the contact form anytime.</div>
+                </details>
+            </div>
+        </div>
+    </div>
+    <button class="guide-minimized" id="guideRestore" type="button">🐾 Need help?</button>
+</div>
+
+<script>
+/* =========================================
+   1. DARK MODE TOGGLE (localStorage: 'pawradiseTheme')
+   ========================================= */
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+
+try {
+    if (localStorage.getItem('pawradiseTheme') === 'dark') {
+        document.body.classList.add('dark-mode');
+    }
+} catch (err) {
+    console.warn('localStorage unavailable:', err);
+}
+
+function updateThemeButton() {
+    const dark = document.body.classList.contains('dark-mode');
+    themeIcon.textContent = dark ? '☀️' : '🌙';
+    themeLabel.textContent = dark ? 'Light Mode' : 'Dark Mode';
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    try {
+        localStorage.setItem(
+            'pawradiseTheme',
+            document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+        );
+    } catch (err) {
+        console.warn('Could not persist theme:', err);
+    }
+    updateThemeButton();
+});
+
+/* =========================================
+   2. MOBILE HAMBURGER NAVIGATION
+   ========================================= */
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+    const opened = mainNav.classList.toggle('open');
+    menuToggle.textContent = opened ? '×' : '☰';
+    menuToggle.setAttribute('aria-expanded', String(opened));
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+
+/* =========================================
+   3. FALLING PAWS & TREATS ANIMATION
+   ========================================= */
+const treatRain = document.getElementById('treatRain');
+const treatItems = ['🦴', '🍪', '🐾', '🦴', '🍩'];
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 18; i++) {
+        const treat = document.createElement('span');
+        treat.className = 'treat';
+        treat.textContent = treatItems[Math.floor(Math.random() * treatItems.length)];
+        treat.style.setProperty('--left', Math.random() * 98 + '%');
+        treat.style.setProperty('--size', (13 + Math.random() * 13) + 'px');
+        treat.style.setProperty('--duration', (6 + Math.random() * 7) + 's');
+        treat.style.setProperty('--delay', (-Math.random() * 13) + 's');
+        treat.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        treatRain.appendChild(treat);
+    }
+}
+
+/* =========================================
+   4. PAW-POP CLICK ANIMATION
+   ========================================= */
+document.addEventListener('click', event => {
+    const target = event.target.closest('a, button');
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+
+    for (let i = 0; i < 4; i++) {
+        const paw = document.createElement('span');
+        paw.className = 'paw-pop';
+        paw.textContent = '🐾';
+        paw.style.left = x + 'px';
+        paw.style.top = y + 'px';
+        paw.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
+        paw.style.animationDelay = (i * 55) + 'ms';
+        document.body.appendChild(paw);
+        paw.addEventListener('animationend', () => paw.remove(), { once:true });
+    }
+});
+
+/* =========================================
+   5. BOOKING & ENQUIRY FORM SUBMISSION
+   ========================================= */
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const name = document.getElementById('ownerName').value.trim();
+    const service = document.getElementById('service').value;
+    const petType = document.getElementById('petType').value;
+
+    formStatus.textContent = '';
+    const strongTitle = document.createElement('strong');
+    strongTitle.textContent = `Thank you, ${name}! 🐾`;
+    const br = document.createElement('br');
+    const detailText = document.createTextNode('Your enquiry for ');
+    const strongService = document.createElement('strong');
+    strongService.textContent = service;
+    const endText = document.createTextNode(` (${petType}) has been received. Our Royal Pawradise team will contact you soon!`);
+
+    formStatus.append(strongTitle, br, detailText, strongService, endText);
+    formStatus.classList.add('show');
+    contactForm.reset();
+});
+
+/* =========================================
+   6. FLOATING QUICK HELP WIDGET
+   ========================================= */
+const guideWidget = document.getElementById('guideWidget');
+document.getElementById('guideClose').addEventListener('click', () => guideWidget.classList.add('minimized'));
+document.getElementById('guideRestore').addEventListener('click', () => guideWidget.classList.remove('minimized'));
+
+/* =========================================
+   7. AUTO-UPDATED COPYRIGHT YEAR
+   ========================================= */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

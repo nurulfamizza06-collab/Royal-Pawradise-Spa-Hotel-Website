@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Royal Pawradise Spa and Hotel provides professional grooming, wellness, spa and pet hotel services for cats and dogs.">
+<title>Home | Royal Pawradise Spa &amp; Hotel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold:#bd9650;
+    --gold-light:#e2c27f;
+    --gold-dark:#8e6a31;
+    --cream:#fffaf2;
+    --beige:#f1e7d7;
+    --black:#25221e;
+    --grey:#746d62;
+    --border:rgba(142,106,49,.22);
+    --card:#fff;
+    --header:rgba(255,250,242,.96);
+    --explore:#f2eadd;
+    --footer:#211e19;
+}
+
+body.dark-mode {
+    --gold:#d5ae70;
+    --gold-light:#e5c68c;
+    --gold-dark:#e5c68c;
+    --cream:#332a22;
+    --beige:#44372b;
+    --black:#f6ecdc;
+    --grey:#d0c0aa;
+    --border:rgba(218,184,126,.25);
+    --card:#493a2d;
+    --header:rgba(51,42,34,.97);
+    --explore:#403329;
+    --footer:#211b16;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+    background:var(--cream);
+    color:var(--black);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
+}
+a {color:inherit;text-decoration:none}
+button {font-family:inherit}
+
+/* WELCOME SCREEN */
+
+.welcome-gate {
+    position:fixed;inset:0;z-index:100000;
+    display:grid;place-items:center;padding:22px;
+    background:radial-gradient(circle at 20% 15%,#fff8e9,transparent 35%),linear-gradient(135deg,#f1e3ca,#fffaf2 55%,#e8d7b8);
+    transition:opacity .55s,visibility .55s;
+}
+.welcome-gate.hidden {opacity:0;visibility:hidden;pointer-events:none}
+.welcome-card {
+    position:relative;overflow:hidden;width:min(100%,480px);
+    padding:42px 36px 36px;text-align:center;
+    background:rgba(255,255,255,.9);
+    border:1px solid #d8bd8c;border-radius:28px;
+    box-shadow:0 25px 80px #60451b22;
+}
+.welcome-card::before {
+    content:'🐾';position:absolute;right:-15px;bottom:-30px;
+    font-size:130px;opacity:.055;transform:rotate(-20deg);
+}
+.welcome-pets {margin-bottom:13px;font-size:43px;letter-spacing:8px}
+.welcome-kicker {
+    color:#8e6a31;font-size:10px;font-weight:800;
+    letter-spacing:3px;text-transform:uppercase;
+}
+.welcome-card h1 {
+    margin:15px 0 12px;color:#8e6a31;
+    font:800 clamp(34px,8vw,48px)/1.1 'Playfair Display',serif;
+}
+.welcome-card p {margin-bottom:24px;color:#746d62;font-size:13px;line-height:1.8}
+.welcome-form {text-align:left}
+.welcome-form label {
+    display:block;margin:0 0 8px 4px;color:#8e6a31;
+    font-size:11px;font-weight:800;letter-spacing:1px;
+}
+.welcome-form input {
+    width:100%;padding:16px 18px;background:#fffdf8;
+    border:1px solid #d9c49e;border-radius:14px;
+    color:#25221e;font:600 14px 'DM Sans',sans-serif;outline:none;
+}
+.welcome-form input:focus {border-color:#bd9650;box-shadow:0 0 0 4px #bd965022}
+.welcome-enter {
+    width:100%;margin-top:14px;padding:15px;background:#bd9650;
+    border:0;border-radius:50px;color:#fff;font-size:11px;
+    font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    cursor:pointer;transition:.25s;
+}
+.welcome-enter:hover {background:#8e6a31;transform:translateY(-2px)}
+.welcome-small {display:block;margin-top:17px;color:#968a78;font-size:10px}
+
+/* HEADER */
+
+header {
+    position:sticky;top:0;z-index:1000;
+    background:var(--header);backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+.nav-container {
+    max-width:1440px;margin:auto;padding:14px 35px;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.logo {display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-image {display:block;width:55px;height:55px;object-fit:contain;flex-shrink:0}
+.logo-text {color:var(--gold-dark);font:800 20px 'Playfair Display',serif}
+.logo-text small {
+    display:block;margin-top:3px;color:var(--gold);
+    font:800 9px 'DM Sans',sans-serif;letter-spacing:3px;
+}
+nav {display:flex;align-items:center;gap:28px}
+nav a {
+    color:var(--grey);font-size:11px;font-weight:800;
+    letter-spacing:1px;text-transform:uppercase;transition:.3s;
+}
+nav a:hover,nav a.active {color:var(--gold-dark)}
+.btn {
+    display:inline-flex;justify-content:center;align-items:center;gap:8px;
+    padding:14px 25px;background:var(--gold);
+    border:1px solid var(--gold);border-radius:50px;
+    color:white;font-size:11px;font-weight:800;
+    letter-spacing:1px;text-transform:uppercase;
+    cursor:pointer;transition:.3s;
+}
+.btn:hover {
+    background:var(--gold-dark);transform:translateY(-3px);
+    box-shadow:0 10px 20px #8e6a3133;
+}
+.btn-outline {background:transparent;color:var(--gold-dark)}
+.btn-outline:hover {color:white}
+.theme-toggle {
+    display:inline-flex;justify-content:center;align-items:center;gap:9px;
+    min-width:125px;height:43px;padding:0 15px;
+    background:var(--beige);border:1.5px solid var(--gold);
+    border-radius:50px;color:var(--gold-dark);
+    font-size:12px;font-weight:800;cursor:pointer;
+    transition:.3s;white-space:nowrap;flex-shrink:0;
+}
+.theme-toggle:hover {transform:translateY(-2px);background:var(--gold-light)}
+.theme-icon {font-size:17px;line-height:1}
+.theme-label {font-size:11px;letter-spacing:.4px}
+.menu-toggle {
+    display:none;width:42px;height:42px;background:transparent;
+    border:1px solid var(--border);border-radius:50%;
+    color:var(--gold-dark);font-size:21px;cursor:pointer;
+}
+
+/* CLOCK */
+
+.live-clock {
+    position:absolute;top:24px;right:35px;z-index:5;
+    display:flex;align-items:center;gap:11px;padding:11px 16px;
+    background:#fffaf0ef;border:1px solid #bd965055;border-radius:17px;
+    box-shadow:0 10px 30px #60451b12;color:#51412d;
+}
+.clock-pet {font-size:25px;animation:petBob 2.4s ease-in-out infinite}
+.clock-label {
+    display:block;color:#9b7942;font-size:8px;font-weight:800;
+    letter-spacing:1.8px;text-transform:uppercase;
+}
+.clock-time {
+    display:block;font:700 17px 'DM Sans',sans-serif;
+    letter-spacing:.5px;font-variant-numeric:tabular-nums;
+}
+.clock-date {display:block;margin-top:2px;color:#817461;font-size:9px}
+.visitor-count {
+    display:block;margin-top:5px;padding-top:5px;
+    border-top:1px solid #bd965044;color:#8e6a31;font-size:9px;
+}
+.visitor-count strong {font-size:11px}
+@keyframes petBob {
+    0%,100% {transform:translateY(0) rotate(-5deg)}
+    50% {transform:translateY(-4px) rotate(5deg)}
+}
+
+/* HERO */
+
+.hero {
+    position:relative;isolation:isolate;overflow:hidden;
+    min-height:620px;display:flex;align-items:center;
+    background:linear-gradient(115deg,#f2e7d5,#fffaf2 55%,#e8d8bd);
+}
+body.dark-mode .hero {background:linear-gradient(115deg,#44372b,#332a22 55%,#51412f)}
+.hero::before {
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(circle at 80% 40%,#ffffffaa,transparent 35%);
+}
+body.dark-mode .hero::before {background:radial-gradient(circle at 80% 40%,#b8945722,transparent 40%)}
+.hero-inner {
+    width:100%;max-width:1440px;margin:auto;padding:95px 35px 75px;
+    display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;
+}
+.eyebrow {
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold-dark);font-size:10px;font-weight:800;
+    letter-spacing:3px;text-transform:uppercase;
+}
+.eyebrow::before {content:"";width:28px;height:1px;background:var(--gold)}
+.hero h1 {
+    margin:23px 0;color:#8e6a31;
+    font:800 clamp(52px,6.5vw,90px)/1.02 'Playfair Display',serif;
+    letter-spacing:-2px;
+}
+body.dark-mode .hero h1 {color:#e5c68c}
+.hero h1 span {color:#bd9650}
+.hero-subtitle {margin-bottom:13px;color:#25221e;font-size:19px;font-weight:700}
+body.dark-mode .hero-subtitle {color:#fff1dd}
+.hero-description {max-width:510px;margin-bottom:25px;color:#746d62;font-size:14px;line-height:1.9}
+body.dark-mode .hero-description {color:#d6c7b3}
+.hero-buttons {display:flex;flex-wrap:wrap;gap:12px}
+.hero-note {margin-top:25px;color:var(--gold-dark);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.hero-visual {position:relative;min-height:440px;display:grid;place-items:center}
+.dog-frame {
+    width:min(100%,460px);aspect-ratio:1/1.05;padding:12px;
+    background:linear-gradient(145deg,#e2c27f,#bd9650);
+    border-radius:48% 48% 25px 25px;box-shadow:0 15px 40px #402e141a;
+    transform:rotate(2deg);
+}
+.dog-frame-inner {
+    display:block;overflow:hidden;width:100%;height:100%;
+    background:linear-gradient(145deg,#eee2ce,#d3bd99);border-radius:inherit;
+}
+.dog-picture {display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit}
+.floating-label {
+    position:absolute;z-index:2;padding:14px 18px;background:white;
+    border:1px solid var(--border);border-radius:14px;
+    box-shadow:0 15px 40px #402e141a;color:#8e6a31;
+    font-size:11px;font-weight:800;
+}
+body.dark-mode .floating-label {background:#574534;color:#f1d69e}
+.label-one {top:55px;left:0;transform:rotate(-6deg)}
+.label-two {right:0;bottom:45px;transform:rotate(5deg)}
+
+/* BANNER */
+
+.image-banner {position:relative;display:block;overflow:hidden;width:100%;height:auto;background:var(--beige);line-height:0}
+.image-banner img {display:block;width:100%;max-width:100%;height:auto;object-fit:contain;object-position:center;transition:transform .5s}
+.image-banner:hover img {transform:scale(1.01)}
+
+/* FALLING TREATS */
+
+.treat-rain {position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none}
+.explore .container {position:relative;z-index:901}
+.treat {position:absolute;top:-60px;left:var(--left);font-size:var(--size);opacity:0;animation:treatFall var(--duration) linear var(--delay) infinite}
+@keyframes treatFall {
+    0% {transform:translateY(-60px) rotate(0);opacity:0}
+    10%,85% {opacity:.55}
+    100% {transform:translate(var(--drift),110vh) rotate(450deg);opacity:0}
+}
+
+/* SERVICES */
+
+.services {padding:85px 30px;background:var(--cream);transition:.4s}
+.container {max-width:1150px;margin:auto}
+.section-heading {margin-bottom:45px;text-align:center}
+.section-heading .eyebrow,.extras-heading .eyebrow {justify-content:center}
+.section-heading h2 {
+    margin:15px 0;color:var(--gold-dark);
+    font:700 clamp(32px,4vw,48px) 'Playfair Display',serif;
+}
+.section-heading p {max-width:650px;margin:auto;color:var(--grey);font-size:13px;line-height:1.9}
+.service-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:22px}
+.service-card {
+    position:relative;overflow:hidden;min-height:235px;padding:30px 25px;
+    background:var(--card);border:1px solid var(--border);border-radius:20px;transition:.35s;
+}
+.service-card::before {
+    content:"";position:absolute;top:-35px;right:-35px;width:100px;height:100px;
+    background:var(--beige);border-radius:50%;opacity:.45;transition:.4s;
+}
+.service-card:hover {transform:translateY(-7px);box-shadow:0 18px 40px #402e141c;border-color:var(--gold)}
+.service-card:hover::before {transform:scale(1.5)}
+.service-icon {
+    position:relative;z-index:1;display:grid;place-items:center;
+    width:57px;height:57px;margin-bottom:20px;background:var(--beige);
+    border-radius:17px;font-size:26px;
+}
+.service-card h3 {position:relative;z-index:1;margin-bottom:12px;color:var(--gold-dark);font:700 21px 'Playfair Display',serif}
+.service-card p {position:relative;z-index:1;color:var(--grey);font-size:12px;line-height:1.9}
+.service-tag {
+    position:relative;z-index:1;display:inline-block;margin-top:15px;padding:6px 10px;
+    background:var(--beige);border-radius:30px;color:var(--gold-dark);
+    font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+
+/* EXTRA SERVICES */
+
+.service-extras {margin-top:55px;padding:40px;background:var(--card);border:1px solid var(--border);border-radius:24px}
+.extras-heading {margin-bottom:32px;text-align:center}
+.extras-heading h3 {margin:13px 0;color:var(--gold-dark);font:700 30px 'Playfair Display',serif}
+.extras-heading p {color:var(--grey);font-size:12px;line-height:1.8}
+.extras-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.extra-item {display:flex;align-items:flex-start;gap:14px;padding:20px;background:var(--beige);border-radius:16px;transition:.3s}
+.extra-item:hover {transform:translateY(-5px)}
+.extra-icon {display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;background:var(--card);border-radius:13px;font-size:21px}
+.extra-item h4 {margin-bottom:8px;color:var(--gold-dark);font:700 16px 'Playfair Display',serif}
+.extra-item p {color:var(--grey);font-size:11px;line-height:1.8}
+
+/* NAVIGATOR */
+
+.explore {padding:80px 30px;background:var(--explore);transition:.4s}
+.explore-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1120px;margin:0 auto}
+.explore-link:nth-child(7) {grid-column:2}
+.explore-link {display:block;height:190px;perspective:1000px;cursor:pointer}
+.explore-flip {position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1)}
+.explore-link:hover .explore-flip,.explore-link:focus-visible .explore-flip,.explore-link.flipped .explore-flip {transform:rotateY(180deg)}
+.explore-front,.explore-back {
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:9px;
+    overflow:hidden;padding:22px 19px;border:1px solid var(--border);border-radius:18px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.explore-front {background:var(--card);box-shadow:0 8px 25px #60451b0b}
+.explore-front .nav-icon {font-size:27px}
+.explore-front strong {color:var(--gold-dark);font:700 20px 'Playfair Display',serif}
+.explore-front small {color:var(--grey);font-size:12px;line-height:1.5}
+.explore-front::after {content:"↻ FLIP TO EXPLORE";margin-top:auto;color:var(--gold);font-size:8px;font-weight:800;letter-spacing:1.5px}
+.explore-back {background:linear-gradient(145deg,#fffaf1,#e8d5b4);border-color:var(--gold);transform:rotateY(180deg)}
+body.dark-mode .explore-back {background:linear-gradient(145deg,#675039,#49382a)}
+.explore-back .back-kicker {color:var(--gold-dark);font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.explore-back strong {color:#8e6a31;font:700 19px 'Playfair Display',serif}
+body.dark-mode .explore-back strong,body.dark-mode .explore-back .back-kicker,body.dark-mode .explore-back .back-hint {color:#f2d69e}
+.explore-back p {color:#39342c;font-size:11px;line-height:1.65}
+body.dark-mode .explore-back p {color:#fff0dc}
+.explore-back .back-hint {color:#8e6a31;font-size:9px;font-weight:800;letter-spacing:1px}
+
+/* CTA */
+
+.cta {padding:75px 25px;background:linear-gradient(120deg,#e8d8bd,#f7efe3);text-align:center;transition:.4s}
+body.dark-mode .cta {background:linear-gradient(120deg,#57432f,#443326)}
+.cta h2 {margin-bottom:13px;color:#8e6a31;font:700 clamp(30px,4vw,44px) 'Playfair Display',serif}
+body.dark-mode .cta h2 {color:#e5c68c}
+.cta p {max-width:550px;margin:0 auto 25px;color:#625b51;font-size:13px;line-height:1.9}
+body.dark-mode .cta p {color:#e3d1b8}
+
+/* FOOTER */
+
+footer {position:relative;overflow:hidden;padding:65px 30px 22px;background:var(--footer);border-top:3px solid var(--gold);color:#e9dfd0}
+footer::before {content:"🐾";position:absolute;top:20px;right:7%;font-size:130px;opacity:.035;transform:rotate(-20deg);pointer-events:none}
+.footer-container {position:relative;z-index:1;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:auto}
+.footer-logo {margin-bottom:5px;color:#e2c27f;font:800 25px/1.3 'Playfair Display',serif}
+.footer-logo span {display:block;margin-top:7px;color:#e8d7b7;font:400 9px 'DM Sans',sans-serif;letter-spacing:4px}
+.footer-tagline {margin:20px 0 13px;color:#bd9650;font:italic 15px 'Playfair Display',serif}
+.footer-description {max-width:260px;color:#c3b8a7;font-size:12px;line-height:1.9}
+.footer-column h3 {position:relative;margin-bottom:23px;color:white;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.footer-column h3::after {content:"";position:absolute;bottom:-10px;left:0;width:28px;height:2px;background:#bd9650}
+.footer-links {display:flex;flex-direction:column;gap:14px}
+.footer-links a {width:fit-content;color:#c3b8a7;font-size:12px;transition:.3s}
+.footer-links a:hover {color:#e2c27f;transform:translateX(4px)}
+.footer-contact {display:flex;flex-direction:column;gap:16px}
+.contact-item {display:flex;align-items:flex-start;gap:11px;color:#c3b8a7;font-size:12px;line-height:1.8}
+.contact-icon {min-width:19px;color:#e2c27f;font-size:16px}
+.paw-promise {margin-top:22px;padding:13px;border:1px solid #bd965044;border-radius:12px;color:#e2c27f;font-size:11px;line-height:1.7}
+.footer-bottom {position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;max-width:1200px;margin:45px auto 0;padding-top:20px;border-top:1px solid #ffffff20}
+.footer-bottom p {color:#a99d8c;font-size:10px;line-height:1.8}
+.footer-credit {color:#bd9650}
+.footer-legal {display:flex;gap:20px}
+.footer-legal a {color:#c3b8a7;font-size:10px;transition:.3s}
+.footer-legal a:hover {color:#e2c27f}
+
+/* FLOATING QUICK HELP */
+
+.guide-widget {
+    position:fixed;right:22px;bottom:22px;z-index:5000;
+    width:min(355px,calc(100vw - 32px));
+    font-family:'DM Sans',sans-serif;
+}
+.guide-card {
+    overflow:hidden;background:var(--card);
+    border:1px solid var(--gold);border-radius:20px;
+    box-shadow:0 15px 50px #30200d30;
+}
+.guide-top {display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--beige)}
+.guide-mascot {font-size:27px}
+.guide-top strong {display:block;color:var(--gold-dark);font:700 15px 'Playfair Display',serif}
+.guide-top small {display:block;margin-top:2px;color:var(--grey);font-size:9px}
+.guide-close {margin-left:auto;background:transparent;border:0;color:var(--grey);font-size:20px;cursor:pointer}
+.guide-content {padding:15px 17px}
+.quick-help-intro {margin-bottom:12px;color:var(--grey);font-size:11px;line-height:1.6}
+.quick-help-list {display:flex;flex-direction:column;gap:8px}
+.quick-help-list details {background:var(--beige);border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.quick-help-list summary {
+    position:relative;list-style:none;cursor:pointer;
+    padding:12px 34px 12px 13px;
+    color:var(--gold-dark);font-size:11px;font-weight:800;line-height:1.5;
+}
+.quick-help-list summary::-webkit-details-marker {display:none}
+.quick-help-list summary::after {
+    content:"+";position:absolute;right:13px;top:50%;
+    transform:translateY(-50%);font-size:17px;font-weight:500;
+}
+.quick-help-list details[open] summary::after {content:"−"}
+.quick-help-answer {padding:0 13px 13px;color:var(--grey);font-size:11px;line-height:1.75}
+.quick-help-footer {
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid var(--border);
+}
+.quick-help-footer p {color:var(--grey);font-size:10px;line-height:1.5}
+.guide-btn {
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:9px 13px;background:var(--gold);border:1px solid var(--gold);
+    border-radius:30px;color:#fff;font-size:10px;font-weight:800;
+    cursor:pointer;white-space:nowrap;transition:.25s;
+}
+.guide-btn:hover {background:var(--gold-dark)}
+.guide-minimized {
+    display:none;margin-left:auto;padding:12px 17px;
+    background:var(--gold);border:1px solid var(--gold);
+    border-radius:50px;color:white;font-size:11px;font-weight:800;
+    box-shadow:0 10px 30px #30200d30;cursor:pointer;
+}
+.guide-widget.minimized .guide-card {display:none}
+.guide-widget.minimized .guide-minimized {display:block}
+.guide-widget.minimized {width:auto}
+
+/* PAW CLICK ANIMATION */
+
+.paw-pop {position:fixed;z-index:99999;font-size:24px;pointer-events:none;animation:pawBurst .8s ease-out forwards}
+@keyframes pawBurst {
+    0% {opacity:0;transform:translate(-50%,-50%) scale(.3)}
+    30% {opacity:1;transform:translate(-50%,-70%) scale(1.2)}
+    100% {opacity:0;transform:translate(calc(-50% + var(--x)),-130px) scale(.8)}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .nav-container {padding:14px 20px}
+    nav {gap:15px}
+    .service-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .extras-grid {grid-template-columns:1fr}
+    .explore-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .explore-link:nth-child(7) {grid-column:1 / -1;width:calc(50% - 8px);justify-self:center}
+    .footer-container {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px) {
+    .nav-container {padding:12px 16px;gap:10px}
+    .logo-text {font-size:16px}
+    .logo-image {width:43px;height:43px}
+    .menu-toggle {display:block;order:3}
+    .theme-toggle {min-width:112px;height:40px;margin-left:auto;padding:0 11px;gap:7px;order:4}
+    .theme-label {font-size:10px}
+    nav {
+        position:absolute;top:70px;left:0;right:0;
+        display:none;flex-direction:column;align-items:stretch;gap:0;
+        padding:15px 22px 22px;background:var(--cream);
+        border-bottom:1px solid var(--border);
+    }
+    nav.open {display:flex}
+    nav a {padding:13px 3px;border-bottom:1px solid var(--border)}
+    .hero-inner {grid-template-columns:1fr;gap:30px;padding:105px 22px 45px}
+    .hero h1 {font-size:clamp(48px,12vw,68px)}
+    .hero-visual {min-height:330px}
+    .dog-frame {width:min(80%,350px)}
+    .image-banner,.image-banner img {width:100%;height:auto;object-fit:contain}
+    .services,.explore {padding:60px 20px}
+    .section-heading {margin-bottom:32px}
+    .service-grid {grid-template-columns:1fr;gap:15px}
+    .service-card {min-height:auto;padding:25px}
+    .service-extras {margin-top:35px;padding:25px 17px}
+    .extras-grid {grid-template-columns:1fr}
+    .explore-grid {grid-template-columns:repeat(2,1fr);gap:12px}
+    .explore-link {height:185px}
+    .explore-front,.explore-back {padding:16px 13px}
+    .explore-front strong,.explore-back strong {font-size:16px}
+    .explore-back p {font-size:10px}
+    .footer-container {grid-template-columns:1fr 1fr;gap:35px 20px}
+    .footer-bottom {align-items:flex-start;flex-direction:column}
+    .live-clock {top:17px;right:18px;padding:8px 11px}
+    .clock-pet {font-size:21px}
+    .clock-time {font-size:15px}
+    .clock-label {font-size:7px}
+    .guide-widget {right:12px;bottom:12px}
+    .guide-content {padding:12px 14px}
+}
+
+@media(max-width:380px) {
+    .logo-text {font-size:13px}
+    .logo-image {width:36px;height:36px}
+    .theme-toggle {min-width:100px;padding:0 9px}
+    .theme-icon {font-size:15px}
+    .theme-label {font-size:9px}
+    .explore-grid {grid-template-columns:1fr}
+    .explore-link:nth-child(7) {grid-column:auto;width:100%;justify-self:stretch}
+    .explore-link {height:175px}
+    .footer-container {grid-template-columns:1fr}
+    .welcome-card {padding:35px 23px}
+    .live-clock {right:12px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {scroll-behavior:auto}
+    .treat-rain {display:none}
+    *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+        <div class="welcome-pets">🐶 🐾 🐱</div>
+        <span class="welcome-kicker">A little luxury, a lot of love</span>
+        <h1 id="welcomeTitle">Welcome to<br>Royal Pawradise</h1>
+        <p>Before you step into our little paradise, tell us what we should call you!</p>
+
+        <form class="welcome-form" id="welcomeForm">
+            <label for="visitorName">YOUR NAME</label>
+            <input id="visitorName" name="visitorName" type="text" maxlength="35" placeholder="Enter your name here..." autocomplete="given-name" required>
+            <button class="welcome-enter" type="submit">Enter Pawradise ↗</button>
+        </form>
+
+        <small class="welcome-small">Your name is saved only in this browser to personalise your visit.</small>
+    </div>
+</div>
+
+<!-- FALLING TREATS -->
+<div class="treat-rain" id="treatRain" aria-hidden="true"></div>
+
+<!-- HEADER -->
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <img src="Logo (2).png" alt="Royal Pawradise Company Logo" class="logo-image">
+            <span class="logo-text">ROYAL PAWRADISE<small>SPA &amp; HOTEL</small></span>
+        </a>
+
+        <nav id="mainNav">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Services</a>
+	    <a href="collaboration.html">Our Collaboration</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+            <span class="theme-icon" id="themeIcon">🌙</span>
+            <span class="theme-label" id="themeLabel">Dark Mode</span>
+        </button>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="live-clock" aria-label="Current local date and time">
+        <span class="clock-pet" id="clockPet">🐱</span>
+        <span>
+            <span class="clock-label">Pawradise local time</span>
+            <strong class="clock-time" id="liveTime">--:--:--</strong>
+            <span class="clock-date" id="liveDate">Loading date...</span>
+            <span class="visitor-count">🐾 Paw visits: <strong id="visitorCount">—</strong></span>
+        </span>
+    </div>
+
+    <div class="hero-inner">
+        <div>
+            <span class="eyebrow">A Little Luxury for Your Best Friend</span>
+            <h1>ROYAL CARE.<br>HAPPY <span>PAWS.</span></h1>
+            <p class="hero-subtitle" id="personalGreeting">Every good dog deserves the royal treatment.</p>
+            <p class="hero-description">
+                A special place to relax, play and feel at home.
+                Give your furry companion a delightful experience
+                filled with comfort, care and plenty of tail wags.
+            </p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn">Book Their Pawcation ↗</a>
+                <a href="#services" class="btn btn-outline">Explore Our Services</a>
+            </div>
+            <p class="hero-note">✦ COMFORT · CARE · CUDDLES · HAPPY PAWS</p>
+        </div>
+
+        <div class="hero-visual">
+            <div class="dog-frame">
+                <div class="dog-frame-inner">
+                    <img src="catdog.jpg" alt="Royal Pawradise Cats and Dogs" class="dog-picture">
+                </div>
+            </div>
+            <div class="floating-label label-one">♡ VIP — Very Important Pet</div>
+            <div class="floating-label label-two">Treats &amp; Tail Wags ✨</div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">The Royal Treatment</span>
+            <h2>Care Beyond Expectations.</h2>
+            <p>From everyday grooming to luxurious spa treatments, we provide professional care for cats and dogs in a safe, hygienic and stress-free environment.</p>
+        </div>
+
+        <div class="service-grid">
+            <article class="service-card">
+                <div class="service-icon">✂️</div>
+                <h3>Basic Grooming</h3>
+                <p>Keep your furry friends clean and fresh with professional bathing, brushing, nail trimming and coat care.</p>
+                <span class="service-tag">Essential Care</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">🐾</div>
+                <h3>Flea &amp; Tick Treatment</h3>
+                <p>Help protect your pets from fleas and ticks with suitable treatments that support their cleanliness and comfort.</p>
+                <span class="service-tag">Protection &amp; Care</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">🧴</div>
+                <h3>Hygiene &amp; Wellness</h3>
+                <p>Support your pet's overall well-being through ear cleaning, dental hygiene and other essential care routines.</p>
+                <span class="service-tag">Health &amp; Wellness</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">🫧</div>
+                <h3>Premium Spa Services</h3>
+                <p>Give your beloved pets a relaxing experience with premium spa treatments designed to pamper and refresh them.</p>
+                <span class="service-tag">Premium Experience</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">🏨</div>
+                <h3>Pet Hotel</h3>
+                <p>Going on a trip? Let your cats and dogs enjoy a comfortable cage-free stay in a safe, hygienic and caring environment.</p>
+                <span class="service-tag">Cage-Free Accommodation</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">☀️</div>
+                <h3>Pet Daycare</h3>
+                <p>A safe and comfortable daytime care service for cats and dogs while their owners are busy working, studying or attending to daily activities.</p>
+                <span class="service-tag">Daytime Pet Care</span>
+            </article>
+        </div>
+
+        <div class="service-extras">
+            <div class="extras-heading">
+                <span class="eyebrow">A Little Extra Love</span>
+                <h3>More Convenience, More Care.</h3>
+                <p>We make pet care easier and more convenient for both pets and their owners.</p>
+            </div>
+
+            <div class="extras-grid">
+                <div class="extra-item">
+                    <span class="extra-icon">📅</span>
+                    <div>
+                        <h4>Online Appointments</h4>
+                        <p>Book grooming sessions easily through online appointments at your convenience.</p>
+                    </div>
+                </div>
+
+                <div class="extra-item">
+                    <span class="extra-icon">👑</span>
+                    <div>
+                        <h4>Furry Membership</h4>
+                        <p>Enjoy exclusive membership benefits, special offers and rewards for your beloved pets.</p>
+                    </div>
+                </div>
+
+                <div class="extra-item">
+                    <span class="extra-icon">📋</span>
+                    <div>
+                        <h4>Digital Grooming Records</h4>
+                        <p>Keep track of your pet's grooming history and care records through a convenient digital system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAWRADISE NAVIGATOR -->
+
+<section class="explore" id="explore">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Your Pawradise Navigator</span>
+            <h2>Where Would You Like to Go?</h2>
+            <p>Flip a card and discover more about Royal Pawradise.</p>
+        </div>
+
+        <div class="explore-grid">
+
+            <a href="index.html" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">🏡</span>
+                        <strong>Home</strong>
+                        <small>Back to the beginning</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">Welcome</span>
+                        <strong>Home Sweet Home</strong>
+                        <p>Discover our pet care experience filled with comfort, love and royal treatment.</p>
+                        <span class="back-hint">Visit Home ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="about.html" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">👑</span>
+                        <strong>About Us</strong>
+                        <small>Our story and values</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">Our Story</span>
+                        <strong>Care with a Crown</strong>
+                        <p>Get to know our story, passion and love for every furry guest.</p>
+                        <span class="back-hint">Discover More ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="services.html" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">🫧</span>
+                        <strong>Our Services</strong>
+                        <small>Spa, grooming and pet hotel</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">Royal Treatment</span>
+                        <strong>Grooming &amp; Hotel</strong>
+                        <p>Explore all our services, including grooming, spa treatments, pet hotel stays and daytime care.</p>
+                        <span class="back-hint">Explore Services ↗</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="collaboration.html" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">🤝</span>
+                        <strong>Collaboration</strong>
+                        <small>Let's grow together</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">Work Together</span>
+                        <strong>Better Together</strong>
+                        <p>Interested in partnering with Royal Pawradise? Get in touch to explore collaboration opportunities.</p>
+                        <span class="back-hint">Explore Collaboration ↗</span>
+                    </div>
+                </div>
+            </a>
+ <a href="gallery.html" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">📸</span>
+                        <strong>Gallery</strong>
+                        <small>Our paw-some moments</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">Memories</span>
+                        <strong>Happy Moments</strong>
+                        <p>Take a look at our adorable guests and memorable Pawradise moments.</p>
+                        <span class="back-hint">View Gallery ↗</span>
+                    </div>
+                </div>
+            </a>
+
+		 <a href="contact.html" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">📍</span>
+                        <strong>Contact</strong>
+                        <small>Find us and get in touch</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">Say Hello</span>
+                        <strong>We Are Here</strong>
+                        <p>Have questions? Get in touch with the Royal Pawradise team.</p>
+                        <span class="back-hint">Contact Us ↗</span>
+                    </div>
+                </div>
+            </a>
+
+
+            <a href="#home" class="explore-link">
+                <div class="explore-flip">
+                    <div class="explore-front">
+                        <span class="nav-icon">⬆️</span>
+                        <strong>Back to Top</strong>
+                        <small>Return to the hero section</small>
+                    </div>
+                    <div class="explore-back">
+                        <span class="back-kicker">One More Look</span>
+                        <strong>Start Again</strong>
+                        <p>Return to the top and discover everything Royal Pawradise offers.</p>
+                        <span class="back-hint">Go to Top ↑</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+    <h2 id="ctaGreeting">Ready for a Royal Pawcation?</h2>
+    <p>Give your furry companion a little luxury and a whole lot of love. Whether it is grooming, wellness or a comfortable hotel stay, we are here for your furry friends.</p>
+    <a href="about.html" class="btn">Let's Get Started ↗</a>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <div class="footer-logo">ROYAL<br>PAWRADISE<span>SPA &amp; HOTEL</span></div>
+            <p class="footer-tagline">A Little Luxury, A Lot of Love.</p>
+            <p class="footer-description">A special retreat where every furry companion receives comfort, care and a royal experience. Because every pet deserves to feel special.</p>
+            <div class="paw-promise">♡ Every paw deserves love, comfort and a little touch of luxury.</div>
+        </div>
+
+        <div class="footer-column">
+            <h3>About Pawradise</h3>
+            <div class="footer-links">
+                <a href="about.html">Our Story</a>
+                <a href="services.html">Our Services</a>
+                <a href="collaboration.html">Our Collaboration</a>
+                <a href="gallery.html">Our Moments</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Our Services</a>
+                <a href="collaboration.html">Our Collaboration</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="contact.html">Book a Stay</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Get in Touch</h3>
+            <div class="footer-contact">
+                <div class="contact-item"><span class="contact-icon">📍</span><span>Northbank,<br>Kuching, Sarawak, Malaysia</span></div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">☎</span>
+                    <span>
+                        <strong>Royal Pawradise HQ</strong><br>
+                        <a id="footerPhoneLink" href="#">
+                            <span id="footerPhoneText">Add phone number in the script</span>
+                        </a>
+                    </span>
+                </div>
+
+                <div class="contact-item"><span class="contact-icon">✉</span><span><a href="mailto:hello.royalpawradise@gmail.com">hello.royalpawradise@gmail.com</a></span></div>
+
+                <div class="contact-item">
+                    <span class="contact-icon">◷</span>
+                    <span>
+                        <strong>Opening Hours</strong><br>
+                        Monday – Friday: 8:00 AM - 5:00 PM<br>
+                        Saturday: 8:30 AM - 12:00 PM<br>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© <span id="year"></span> Royal Pawradise Spa &amp; Hotel. All Rights Reserved.<br><span class="footer-credit">Made with ♡ and lots of paw prints.</span></p>
+        <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Use</a>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING QUICK HELP / FAQ -->
+
+<div class="guide-widget minimized" id="guideWidget">
+    <div class="guide-card">
+
+        <div class="guide-top">
+            <span class="guide-mascot">🐶</span>
+            <span>
+                <strong>Pawradise Quick Help</strong>
+                <small>Frequently asked questions</small>
+            </span>
+            <button class="guide-close" id="guideClose" type="button" aria-label="Minimise quick help">−</button>
+        </div>
+
+        <div class="guide-content">
+            <p class="quick-help-intro">
+                Have a question? Here are some helpful answers to get you started!
+            </p>
+
+            <div class="quick-help-list">
+
+                <details>
+                    <summary>🐾 What pets do you accept?</summary>
+                    <div class="quick-help-answer">
+                        Royal Pawradise welcomes both cats and dogs. Our services are designed to provide comfort, cleanliness and care for your furry companions.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>📅 Do I need to make an appointment?</summary>
+                    <div class="quick-help-answer">
+                        We recommend making an appointment in advance to help us arrange a suitable time for your pet's grooming or spa session.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>💰 How much do your services cost?</summary>
+                    <div class="quick-help-answer">
+                        Service prices may vary depending on your pet's size, breed, coat condition and selected treatment. Please contact our team for more information.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>🏨 Can I leave my pet overnight?</summary>
+                    <div class="quick-help-answer">
+                        Yes, our pet hotel service is designed for cats and dogs that need a comfortable place to stay while their owners are away. Please contact us to check availability.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>🧴 What should I prepare before grooming?</summary>
+                    <div class="quick-help-answer">
+                        Please ensure your pet is clean enough for a comfortable check-in and inform our team about any special needs, allergies or behavioural concerns before the session.
+                    </div>
+                </details>
+
+                <details>
+                    <summary> ☎️ How can I contact Royal Pawradise?</summary>
+                    <div class="quick-help-answer">
+                        You can contact <strong>Royal Pawradise HQ</strong> directly by phone at
+                        <a id="quickHelpPhoneLink" href="#" style="color:var(--gold-dark);font-weight:800;">
+                            <span id="quickHelpPhoneText">our phone number</span>
+                        </a>,
+                        or send us an enquiry through our Contact page.
+
+                        <br><br>
+
+                        <strong>Phone Enquiry Hours</strong><br>
+                        Monday – Friday: 8:00 AM - 4:45 PM<br>
+                      </div>
+                </details>
+
+            </div>
+
+            <div class="quick-help-footer">
+                <p>Still need help?<br>Our team is happy to assist!</p>
+                <a href="contact.html" class="guide-btn">Contact Us ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="guide-minimized" id="guideRestore" type="button">
+        🐾 Need help?
+    </button>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* CONTACT NUMBER — EDIT THIS LINE ONLY */
+
+const pawradisePhoneNumber = '08 123456789';
+
+function setupPawradisePhone() {
+    const displayNumber = pawradisePhoneNumber.trim();
+    const phoneDigits = displayNumber.replace(/[^+\d]/g, '');
+    const isConfigured = displayNumber && displayNumber !== '08 123456789';
+
+    const phoneTargets = [
+        {
+            link: document.getElementById('footerPhoneLink'),
+            text: document.getElementById('footerPhoneText')
+        },
+        {
+            link: document.getElementById('quickHelpPhoneLink'),
+            text: document.getElementById('quickHelpPhoneText')
+        }
+    ];
+
+    phoneTargets.forEach(target => {
+        if (!target.link || !target.text) return;
+
+        if (isConfigured) {
+            target.text.textContent = displayNumber;
+            target.link.href = `tel:${phoneDigits}`;
+            target.link.setAttribute('aria-label', `Call Royal Pawradise HQ at ${displayNumber}`);
+        } else {
+            target.text.textContent = '08 123456789';
+            target.link.removeAttribute('href');
+        }
+    });
+}
+
+setupPawradisePhone();
+
+
+
+/* A. WELCOME SCREEN & VISITOR NAME */
+
+/*
+   sessionStorage keeps the visitor name while the visitor moves
+   between pages in the same browser tab/session.
+   The welcome screen appears again when the tab/session is closed
+   and the website is opened in a new session.
+*/
+
+const gate = document.getElementById('welcomeGate');
+const nameInput = document.getElementById('visitorName');
+const welcomeForm = document.getElementById('welcomeForm');
+
+const savedVisitorName = sessionStorage.getItem('pawradiseVisitorName');
+
+function applyVisitorName(name) {
+    const cleanName = (name || '')
+        .trim()
+        .replace(/[<>]/g, '')
+        .slice(0, 35);
+
+    if (!cleanName) return;
+
+    const personalGreeting = document.getElementById('personalGreeting');
+    const ctaGreeting = document.getElementById('ctaGreeting');
+
+    if (personalGreeting) {
+        personalGreeting.textContent =
+            `Welcome to Royal Pawradise, ${cleanName}! Your pet deserves the royal treatment.`;
+    }
+
+    if (ctaGreeting) {
+        ctaGreeting.textContent =
+            `Ready for a Royal Pawcation, ${cleanName}?`;
+    }
+}
+
+/* Reuse the saved name instead of asking again on every page */
+
+if (savedVisitorName) {
+    applyVisitorName(savedVisitorName);
+    gate.classList.add('hidden');
+} else {
+    gate.classList.remove('hidden');
+
+    setTimeout(() => {
+        nameInput.focus();
+    }, 350);
+}
+
+/* Submit and save the visitor name for this browser tab/session */
+
+welcomeForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+
+    if (!name) {
+        nameInput.focus();
+        return;
+    }
+
+    sessionStorage.setItem('pawradiseVisitorName', name);
+    applyVisitorName(name);
+    gate.classList.add('hidden');
+});
+
+
+
+/* B. MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+    const opened = mainNav.classList.toggle('open');
+    menuToggle.textContent = opened ? '×' : '☰';
+    menuToggle.setAttribute('aria-expanded', String(opened));
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+
+
+/* C. DARK MODE */
+
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+
+if (localStorage.getItem('pawradiseTheme') === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+
+function updateThemeButton() {
+    const dark = document.body.classList.contains('dark-mode');
+
+    themeIcon.textContent = dark ? '☀️' : '🌙';
+    themeLabel.textContent = dark ? 'Light Mode' : 'Dark Mode';
+
+    themeToggle.setAttribute(
+        'aria-label',
+        dark ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+
+    themeToggle.title = dark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    localStorage.setItem(
+        'pawradiseTheme',
+        document.body.classList.contains('dark-mode') ? 'dark' : 'light'
+    );
+
+    updateThemeButton();
+});
+
+
+/* D. LIVE CLOCK */
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById('liveTime').textContent =
+        now.toLocaleTimeString('en-MY', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
+
+    document.getElementById('liveDate').textContent =
+        now.toLocaleDateString('en-MY', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+        });
+
+    document.getElementById('clockPet').textContent =
+        now.getSeconds() % 2 === 0 ? '🐱' : '🐶';
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* E. FALLING TREATS ANIMATION */
+
+const treatRain = document.getElementById('treatRain');
+const treatItems = ['🦴', '🍪', '🐾', '🦴', '🍩'];
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 18; i++) {
+        const treat = document.createElement('span');
+
+        treat.className = 'treat';
+        treat.textContent = treatItems[Math.floor(Math.random() * treatItems.length)];
+
+        treat.style.setProperty('--left', Math.random() * 98 + '%');
+        treat.style.setProperty('--size', (13 + Math.random() * 13) + 'px');
+        treat.style.setProperty('--duration', (6 + Math.random() * 7) + 's');
+        treat.style.setProperty('--delay', (-Math.random() * 13) + 's');
+        treat.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+
+        treatRain.appendChild(treat);
+    }
+}
+
+
+/* F. PAW CLICK ANIMATION */
+
+document.addEventListener('click', event => {
+    const target = event.target.closest('a, button');
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+
+    for (let i = 0; i < 4; i++) {
+        const paw = document.createElement('span');
+
+        paw.className = 'paw-pop';
+        paw.textContent = '🐾';
+        paw.style.left = x + 'px';
+        paw.style.top = y + 'px';
+        paw.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
+        paw.style.animationDelay = (i * 55) + 'ms';
+
+        document.body.appendChild(paw);
+
+        paw.addEventListener('animationend', () => paw.remove(), { once: true });
+    }
+});
+
+
+/* G. MOBILE FLIP NAVIGATOR */
+
+const touchDevice = window.matchMedia('(hover: none)').matches;
+
+document.querySelectorAll('.explore-link').forEach(card => {
+    card.addEventListener('click', event => {
+        if (!touchDevice) return;
+
+        if (!card.classList.contains('flipped')) {
+            event.preventDefault();
+
+            document.querySelectorAll('.explore-link.flipped').forEach(other => {
+                other.classList.remove('flipped');
+            });
+
+            card.classList.add('flipped');
+        }
+    });
+});
+
+
+/* H. FLOATING QUICK HELP */
+
+const guideWidget = document.getElementById('guideWidget');
+const guideClose = document.getElementById('guideClose');
+const guideRestore = document.getElementById('guideRestore');
+
+guideClose.addEventListener('click', () => {
+    guideWidget.classList.add('minimized');
+});
+
+guideRestore.addEventListener('click', () => {
+    guideWidget.classList.remove('minimized');
+});
+
+
+/* I. FOOTER YEAR */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+/* J. VISITOR ANALYTICS - GOATCOUNTER */
+
+const goatCode = 'YOUR-GOATCOUNTER-CODE';
+
+if (goatCode !== 'YOUR-GOATCOUNTER-CODE') {
+    const tracker = document.createElement('script');
+
+    tracker.async = true;
+    tracker.src = 'https://gc.zgo.at/count.js';
+    tracker.dataset.goatcounter = `https://${goatCode}.goatcounter.com/count`;
+
+    tracker.onload = () => {
+        const pagePath = window.goatcounter?.get_data?.().p || location.pathname;
+
+        fetch(`https://${goatCode}.goatcounter.com/counter/${encodeURIComponent(pagePath)}.json`)
+            .then(response => {
+                if (!response.ok) throw new Error('Counter unavailable');
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('visitorCount').textContent = data.count ?? '—';
+            })
+            .catch(() => {
+                document.getElementById('visitorCount').textContent = 'View stats';
+            });
+    };
+
+    document.head.appendChild(tracker);
+}
+
+</script>
+
+</body>
+</html>
