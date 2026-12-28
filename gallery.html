@@ -219,20 +219,30 @@ nav a.active {
     }
 }
 
-/* GALLERY INTRO */
+/* GALLERY INTRO - MATCHING ABOUT US BANNER */
 
 .gallery-hero {
+    position:relative;
+    isolation:isolate;
     padding:85px 25px 65px;
     text-align:center;
-    background:linear-gradient(120deg,#f2e7d5,#fffaf2 55%,#e8d8bd);
-    transition:.4s;
+    background:
+        linear-gradient(rgba(255,250,242,.76),rgba(255,250,242,.76)),
+        url('catdog2.jpg') center center / cover no-repeat;
+    border-bottom:1px solid var(--border);
 }
 
 body.dark-mode .gallery-hero {
-    background:linear-gradient(120deg,#44372b,#332a22 55%,#51412f);
+    background:
+        linear-gradient(rgba(35,29,23,.78),rgba(35,29,23,.78)),
+        url('catdog2.jpg') center center / cover no-repeat;
 }
 
 .eyebrow {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
     color:var(--gold-dark);
     font-size:10px;
     font-weight:800;
@@ -240,15 +250,23 @@ body.dark-mode .gallery-hero {
     text-transform:uppercase;
 }
 
+.eyebrow::before,
+.eyebrow::after {
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--gold);
+}
+
 .gallery-hero h1 {
-    margin:18px 0;
+    margin:18px 0 14px;
     color:var(--gold-dark);
-    font:800 clamp(40px,6vw,68px)/1.1 'Playfair Display',serif;
+    font:800 clamp(40px,6vw,68px)/1.08 'Playfair Display',serif;
 }
 
 .gallery-hero p {
-    max-width:650px;
-    margin:auto;
+    max-width:680px;
+    margin:0 auto 26px;
     color:var(--grey);
     font-size:14px;
     line-height:1.9;
@@ -631,7 +649,7 @@ footer a {
             <a href="index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="services.html">Our Services</a>
-	    <a href="collaboration.html">Our Collaboration</a>
+            <a href="collaboration.html">Our Collaboration</a>
             <a href="gallery.html" class="active">Gallery</a>
             <a href="contact.html">Contact</a>
         </nav>
@@ -687,7 +705,7 @@ footer a {
                 <img src="dog1.jpeg" alt="Leo">
                 <div class="gallery-caption"><h3>Leo</h3><p>Our adorable furry guests.</p></div>
             </div>
-            <div class="image-source">Image Source: <span>Pinterest: Bree Bergeron </span></div>
+            <div class="image-source">Image Source: <span>Pinterest: Bree Bergeron</span></div>
         </div>
 
         <div class="gallery-item" data-category="dogs">
@@ -719,7 +737,7 @@ footer a {
                 <img src="dog5.jpeg" alt="Dog Moments 5">
                 <div class="gallery-caption"><h3>Jasper</h3><p>Our adorable furry guests.</p></div>
             </div>
-            <div class="image-source">Image Source: <span>Pinterest: amyrose </span></div>
+            <div class="image-source">Image Source: <span>Pinterest: amyrose</span></div>
         </div>
 
         <div class="gallery-item" data-category="dogs">
@@ -752,7 +770,7 @@ footer a {
                 <img src="cat3.jpeg" alt="Mochi">
                 <div class="gallery-caption"><h3>Cloudy</h3><p>Our adorable feline guests.</p></div>
             </div>
-            <div class="image-source">Image Source: <span>Pinterest: Leonara </span></div>
+            <div class="image-source">Image Source: <span>Pinterest: Leonara</span></div>
         </div>
 
         <div class="gallery-item" data-category="cats">
@@ -799,7 +817,7 @@ footer a {
         <div class="gallery-item" data-category="hotel">
             <div class="gallery-image">
                 <img src="hotel3.jpeg" alt="Pet Hotel 3">
-                <div class="gallery-caption"><h3>Pet spa & grooming </h3><p>A comfortable stay for every furry guest.</p></div>
+                <div class="gallery-caption"><h3>Pet spa & grooming</h3><p>A comfortable stay for every furry guest.</p></div>
             </div>
             <div class="image-source">Image Source: <span>Pinterest: Samantha Untea</span></div>
         </div>
@@ -842,7 +860,7 @@ footer a {
                 <img src="grooming2.jpeg" alt="Grooming Time 2">
                 <div class="gallery-caption"><h3>Fresh Paws Care</h3><p>A little pampering goes a long way.</p></div>
             </div>
-            <div class="image-source">Image Source: <span>Pixa Bay : alektas </span></div>
+            <div class="image-source">Image Source: <span>Pixa Bay : alektas</span></div>
         </div>
 
         <div class="gallery-item" data-category="grooming">
@@ -858,7 +876,7 @@ footer a {
                 <img src="grooming4.jpeg" alt="Grooming Time 4">
                 <div class="gallery-caption"><h3>Paw Nail Care</h3><p>A little pampering goes a long way.</p></div>
             </div>
-            <div class="image-source">Image Source: <span>Getty Images: ilkermetinkursova </span></div>
+            <div class="image-source">Image Source: <span>Getty Images: ilkermetinkursova</span></div>
         </div>
 
         <div class="gallery-item" data-category="grooming">
@@ -874,7 +892,7 @@ footer a {
                 <img src="grooming6.jpeg" alt="Grooming Time 6">
                 <div class="gallery-caption"><h3>Pawfect Haircut</h3><p>A little pampering goes a long way.</p></div>
             </div>
-            <div class="image-source">Image Source: <span>Zooplus Megazine : Denis </span></div>
+            <div class="image-source">Image Source: <span>Zooplus Megazine : Denis</span></div>
         </div>
 
     </div>
@@ -894,6 +912,7 @@ footer a {
         <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
 </div>
+
 <script>
 
 /* DARK MODE */
@@ -940,6 +959,7 @@ mainNav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
         mainNav.classList.remove('open');
         menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
     });
 });
 
@@ -1053,10 +1073,6 @@ document.addEventListener('keydown', event => {
         closeLightbox();
     }
 });
-
-/* FOOTER YEAR */
-
-document.getElementById('year').textContent = new Date().getFullYear();
 
 </script>
 
