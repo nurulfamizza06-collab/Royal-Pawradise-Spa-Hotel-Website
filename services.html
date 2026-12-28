@@ -428,6 +428,89 @@ tr:last-child td {border-bottom:0}
     color:var(--gold-dark);
 }
 
+/* PAYMENT DEMO PANEL */
+.payment-panel {
+    grid-column:1 / -1;
+    margin-top:6px;
+    padding:24px;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+.payment-panel h4 {
+    color:var(--gold-dark);
+    font:700 clamp(22px,3vw,32px)/1.15 'Playfair Display',serif;
+    margin-bottom:8px;
+}
+.payment-note {
+    color:var(--grey);
+    font-size:12.5px;
+    line-height:1.7;
+    margin-bottom:18px;
+}
+.payment-label {
+    display:block;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--black);
+    margin-bottom:10px;
+}
+.payment-options {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:16px;
+}
+.payment-option {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--card);
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--black);
+    transition:.2s;
+}
+.payment-option:hover,.payment-option.active {
+    border-color:var(--gold);
+    background:var(--beige);
+}
+.payment-option input[type="radio"] {
+    width:18px;
+    height:18px;
+    accent-color:var(--gold-dark);
+    flex-shrink:0;
+}
+.payment-fields {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:14px;
+}
+.payment-fields.hidden {
+    display:none;
+}
+.payment-summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding-top:12px;
+    border-top:1px solid var(--border);
+}
+.payment-ref {
+    font-size:12px;
+    color:var(--grey);
+}
+.payment-ref strong {
+    color:var(--gold-dark);
+}
+
 /* CTA */
 .cta {padding:75px 25px;background:linear-gradient(120deg,#e8d8bd,#f7efe3);text-align:center}
 body.dark-mode .cta {background:linear-gradient(120deg,#57432f,#443326)}
@@ -494,7 +577,7 @@ footer {position:relative;overflow:hidden;padding:65px 30px 22px;background:var(
     nav {gap:15px}
     .nav-book {display:none}
     .service-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-    .extras-grid,.membership-grid,.membership-form {grid-template-columns:1fr}
+    .extras-grid,.membership-grid,.membership-form,.payment-fields {grid-template-columns:1fr}
     .footer-container {grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:700px) {
@@ -507,7 +590,7 @@ footer {position:relative;overflow:hidden;padding:65px 30px 22px;background:var(
     nav.open {display:flex}
     nav a {padding:13px 3px;border-bottom:1px solid var(--border)}
     .service-grid {grid-template-columns:1fr}
-    .service-extras,.packages-box,.membership-box,.video-box {padding:24px 18px}
+    .service-extras,.packages-box,.membership-box,.video-box,.payment-panel {padding:24px 18px}
     .footer-container {grid-template-columns:1fr 1fr;gap:35px 20px}
 }
 </style>
@@ -827,8 +910,56 @@ footer {position:relative;overflow:hidden;padding:65px 30px 22px;background:var(
                         <option value="Gold Crown (RM 79/year)" selected>Gold Crown (RM 79/year)</option>
                         <option value="Royal VIP (RM 129/year)">Royal VIP (RM 129/year)</option>
                     </select>
+
+                    <!-- DEMONSTRATION PAYMENT SECTION -->
+                    <div class="payment-panel" id="paymentPanel">
+                        <h4>Confirm demonstration membership.</h4>
+                        <p class="payment-note">Confirming creates a demonstration reference number only. Nothing is sent, reserved or paid.</p>
+
+                        <span class="payment-label">Payment method (demonstration)</span>
+                        <div class="payment-options" role="radiogroup" aria-label="Payment method (demonstration)">
+                            <label class="payment-option active">
+                                <input type="radio" name="paymentMethod" value="FPX online banking" checked>
+                                <span>FPX online banking</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Credit or debit card">
+                                <span>Credit or debit card</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="S Pay Global">
+                                <span>S Pay Global</span>
+                            </label>
+                        </div>
+
+                        <div class="payment-fields" id="fpxFields">
+                            <select id="fpxBank" aria-label="Select FPX Bank">
+                                <option value="Maybank2u">Maybank2u</option>
+                                <option value="CIMB Clicks">CIMB Clicks</option>
+                                <option value="RHB Now">RHB Now</option>
+                                <option value="Bank Islam">Bank Islam</option>
+                            </select>
+                            <input type="text" id="fpxEmail" placeholder="Receipt email (optional)">
+                        </div>
+
+                        <div class="payment-fields hidden" id="cardFields">
+                            <input type="text" id="cardDemo" placeholder="Demo card last 4 digits (e.g. 4242)" maxlength="4">
+                            <input type="text" id="cardHolder" placeholder="Name on card (demo)">
+                        </div>
+
+                        <div class="payment-fields hidden" id="spayFields">
+                            <input type="text" id="spayPhone" placeholder="S Pay Global mobile no. (demo)">
+                            <input type="text" id="spayNote" placeholder="Reference note (optional)">
+                        </div>
+
+                        <div class="payment-summary">
+                            <span class="payment-ref">Demo Ref: <strong id="demoRefCode">RP-DEMO-0000</strong></span>
+                            <span class="membership-status" id="membershipStatus">No membership application submitted yet.</span>
+                        </div>
+                    </div>
+
                     <div class="membership-submit-wrap">
-                        <span class="membership-status" id="membershipStatus">No membership application submitted yet.</span>
+                        <span class="membership-status" id="planPreviewText">Selected: Gold Crown (RM 79/year) · FPX online banking</span>
                         <button type="submit" class="btn">Apply Membership ↗</button>
                     </div>
                 </form>
@@ -914,35 +1045,84 @@ filterButtons.forEach(btn => {
     });
 });
 
-// Furry Membership plan selector & form
+// Furry Membership plan selector, payment method & form
 const planButtons = document.querySelectorAll('.plan-select');
 const selectedPlan = document.getElementById('selectedPlan');
 const membershipForm = document.getElementById('membershipForm');
 const membershipStatus = document.getElementById('membershipStatus');
+const planPreviewText = document.getElementById('planPreviewText');
+const demoRefCode = document.getElementById('demoRefCode');
+
+const paymentOptions = document.querySelectorAll('.payment-option');
+const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+const fpxFields = document.getElementById('fpxFields');
+const cardFields = document.getElementById('cardFields');
+const spayFields = document.getElementById('spayFields');
+
+function getPaymentMethod() {
+    const checked = document.querySelector('input[name="paymentMethod"]:checked');
+    return checked ? checked.value : 'FPX online banking';
+}
+
+function updatePaymentFields() {
+    const method = getPaymentMethod();
+    paymentOptions.forEach(label => {
+        const radio = label.querySelector('input[type="radio"]');
+        label.classList.toggle('active', radio.checked);
+    });
+    fpxFields.classList.toggle('hidden', method !== 'FPX online banking');
+    cardFields.classList.toggle('hidden', method !== 'Credit or debit card');
+    spayFields.classList.toggle('hidden', method !== 'S Pay Global');
+    planPreviewText.textContent = `Selected: ${selectedPlan.value} · ${method}`;
+}
 
 planButtons.forEach(btn => {
     btn.addEventListener('click', () => {
         planButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         selectedPlan.value = btn.dataset.plan;
+        updatePaymentFields();
     });
+});
+
+selectedPlan.addEventListener('change', () => {
+    planButtons.forEach(b => b.classList.toggle('active', b.dataset.plan === selectedPlan.value));
+    updatePaymentFields();
+});
+
+paymentRadios.forEach(radio => {
+    radio.addEventListener('change', updatePaymentFields);
 });
 
 const savedMembership = localStorage.getItem('pawradiseMembership');
 if (savedMembership) {
-    membershipStatus.textContent = savedMembership;
+    try {
+        const parsed = JSON.parse(savedMembership);
+        demoRefCode.textContent = parsed.ref || 'RP-DEMO-0000';
+        membershipStatus.textContent = parsed.summary || savedMembership;
+    } catch {
+        membershipStatus.textContent = savedMembership;
+    }
 }
+updatePaymentFields();
 
 membershipForm.addEventListener('submit', event => {
     event.preventDefault();
     const owner = document.getElementById('ownerName').value.trim();
     const pet = document.getElementById('petName').value.trim();
     const plan = selectedPlan.value;
-    const msg = `Application received: ${owner} & ${pet} — ${plan}.`;
-    localStorage.setItem('pawradiseMembership', msg);
-    membershipStatus.textContent = msg;
+    const method = getPaymentMethod();
+    const ref = 'RP-DEMO-' + Math.floor(1000 + Math.random() * 9000);
+    const summary = `Demo confirmed (${ref}): ${owner} & ${pet} — ${plan} via ${method}.`;
+
+    const record = { ref, owner, pet, plan, method, summary };
+    localStorage.setItem('pawradiseMembership', JSON.stringify(record));
+    demoRefCode.textContent = ref;
+    membershipStatus.textContent = summary;
     membershipForm.reset();
     selectedPlan.value = plan;
+    document.querySelector(`input[name="paymentMethod"][value="${method}"]`).checked = true;
+    updatePaymentFields();
 });
 
 // Falling treats
@@ -990,3 +1170,4 @@ document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
+```[cite: 14]
