@@ -116,14 +116,23 @@ nav a:hover,nav a.active {color:var(--gold-dark)}
     100% {transform:translate(var(--drift),110vh) rotate(450deg);opacity:0}
 }
 
-/* PAGE HERO */
+/* TOP HERO BANNER — background image */
 .page-hero {
-    padding:78px 30px 64px;
-    background:linear-gradient(115deg,#f2e7d5,#fffaf2 55%,#e8d8bd);
-    border-bottom:1px solid var(--border);
+    position:relative;
+    isolation:isolate;
+    padding:85px 25px 65px;
     text-align:center;
+    background:
+        linear-gradient(rgba(255,250,242,.76),rgba(255,250,242,.76)),
+        url('catdog2.jpg') center center / cover no-repeat;
+    border-bottom:1px solid var(--border);
 }
-body.dark-mode .page-hero {background:linear-gradient(115deg,#44372b,#332a22 55%,#51412f)}
+
+body.dark-mode .page-hero {
+    background:
+        linear-gradient(rgba(35,29,23,.78),rgba(35,29,23,.78)),
+        url('catdog2.jpg') center center / cover no-repeat;
+}
 .eyebrow {
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
     color:var(--gold-dark);font-size:10px;font-weight:800;
@@ -131,10 +140,10 @@ body.dark-mode .page-hero {background:linear-gradient(115deg,#44372b,#332a22 55%
 }
 .eyebrow::before,.eyebrow::after {content:"";width:22px;height:1px;background:var(--gold)}
 .page-hero h1 {
-    margin:16px auto 14px;max-width:780px;color:var(--gold-dark);
-    font:800 clamp(38px,5.2vw,64px)/1.08 'Playfair Display',serif;
+    margin:18px 0 14px;color:var(--gold-dark);
+    font:800 clamp(40px,6vw,68px)/1.08 'Playfair Display',serif;
 }
-.page-hero p {max-width:640px;margin:0 auto 26px;color:var(--grey);font-size:14px;line-height:1.85}
+.page-hero p {max-width:680px;margin:0 auto 26px;color:var(--grey);font-size:14px;line-height:1.9}
 .hero-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 
 /* FILTER BAR */
@@ -530,7 +539,6 @@ footer {position:relative;overflow:hidden;padding:65px 30px 22px;background:var(
         </button>
 
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-        <a href="contact.html" class="nav-book">Book a Stay ↗</a>
     </div>
 </header>
 
@@ -541,6 +549,7 @@ footer {position:relative;overflow:hidden;padding:65px 30px 22px;background:var(
         <p>Explore our grooming, wellness, spa, daycare, cage-free hotel and Furry Membership privileges thoughtfully designed for cats and dogs.</p>
         <div class="hero-actions">
             <a href="contact.html" class="btn">Book an Appointment ↗</a>
+            <a href="contact.html" class="btn btn-outline">Book a Stay ↗</a>
             <a href="#video-showcase" class="btn btn-outline">Watch Video</a>
             <a href="#membership" class="btn btn-outline">Furry Membership</a>
         </div>
