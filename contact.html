@@ -721,6 +721,27 @@ footer::before {
     line-height:1.8;
 }
 
+.academic-disclaimer {
+    max-width:1200px;
+    margin:22px auto 0;
+    padding:15px 18px;
+    border:1px solid #bd965044;
+    border-radius:12px;
+    color:#c3b8a7;
+    font-size:10px;
+    line-height:1.8;
+    text-align:center;
+}
+
+.academic-disclaimer strong {
+    display:block;
+    margin-bottom:4px;
+    color:#e2c27f;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
 .footer-credit {
     color:#bd9650;
 }
@@ -1148,9 +1169,28 @@ footer::before {
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="preferredDate">Preferred Date</label>
-                            <input type="date" id="preferredDate" name="preferredDate">
+                            <label for="appointmentTime">Preferred Time</label>
+                            <input type="time" id="appointmentTime" name="appointmentTime">
                         </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateFrom">Appointment From</label>
+                            <input type="date" id="dateFrom" name="dateFrom">
+                        </div>
+                        <div class="form-group">
+                            <label for="dateTo">Appointment To</label>
+                            <input type="date" id="dateTo" name="dateTo">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" name="paymentMethod">
+                            <option value="Online Banking" selected>Online Banking</option>
+                        </select>
+                        <small style="display:block;margin:7px 3px 0;color:var(--grey);font-size:11px;">Payment arrangements will be provided separately. Do not enter any banking login details here.</small>
                     </div>
 
                     <div class="form-group">
@@ -1244,6 +1284,11 @@ footer::before {
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms of Use</a>
         </div>
+    </div>
+
+    <div class="academic-disclaimer">
+        <strong>Academic Project Disclaimer</strong>
+        This website was created solely for academic and educational purposes. Royal Pawradise Spa &amp; Hotel is a fictional business, and all information presented on this website — including its name, services, prices, location, contact details, images and other content — is fictional and created for demonstration purposes only. It does not represent a real business or provide actual services.
     </div>
 </footer>
 
@@ -1382,25 +1427,47 @@ contactForm.addEventListener('submit',event => {
     const name = document.getElementById('ownerName').value.trim();
     const service = document.getElementById('service').value;
     const petType = document.getElementById('petType').value;
+    const dateFrom = document.getElementById('dateFrom').value;
+    const dateTo = document.getElementById('dateTo').value;
+    const appointmentTime = document.getElementById('appointmentTime').value;
+    const paymentMethod = document.getElementById('paymentMethod').value;
+
+    if (dateFrom && dateTo && dateTo < dateFrom) {
+        formStatus.textContent = 'Please make sure the “Appointment To” date is not earlier than the “Appointment From” date.';
+        formStatus.classList.add('show');
+        document.getElementById('dateTo').focus();
+        return;
+    }
 
     formStatus.textContent = '';
 
     const strongTitle = document.createElement('strong');
     strongTitle.textContent = `Thank you, ${name}! 🐾`;
 
-    const br = document.createElement('br');
-    const detailText = document.createTextNode('Your enquiry for ');
+    const details = document.createElement('p');
+    details.style.marginTop = '7px';
+    details.textContent = `Your enquiry for ${service} (${petType}) has been received.`;
 
-    const strongService = document.createElement('strong');
-    strongService.textContent = service;
+    const appointment = document.createElement('p');
+    appointment.style.marginTop = '5px';
+    if (dateFrom || dateTo || appointmentTime) {
+        appointment.textContent = `Appointment: ${dateFrom || 'Not specified'} to ${dateTo || 'Not specified'} | Time: ${appointmentTime || 'Not specified'}`;
+    } else {
+        appointment.textContent = 'No appointment dates or time were specified.';
+    }
 
-    const endText = document.createTextNode(
-        ` (${petType}) has been received. Our Royal Pawradise team will contact you soon!`
-    );
+    const payment = document.createElement('p');
+    payment.style.marginTop = '5px';
+    payment.textContent = `Payment Method: ${paymentMethod}.`;
 
-    formStatus.append(strongTitle,br,detailText,strongService,endText);
+    const followUp = document.createElement('p');
+    followUp.style.marginTop = '5px';
+    followUp.textContent = 'Our Royal Pawradise team will contact you soon!';
+
+    formStatus.append(strongTitle,details,appointment,payment,followUp);
     formStatus.classList.add('show');
     contactForm.reset();
+    document.getElementById('paymentMethod').value = 'Online Banking';
 });
 
 /* QUICK HELP WIDGET */
